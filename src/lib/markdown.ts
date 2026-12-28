@@ -76,7 +76,7 @@ async function renderCode({ text, lang }: Tokens.Code): Promise<string> {
     },
     defaultColor: "light-dark()",
   });
-  return `<div class="code-block"><div class="code-bar"><span>${escapeHtml(language || "text")}</span><button type="button" data-copy-code>Copy code</button></div>${pre}</div>`;
+  return `<div class="code-block" data-language="${escapeHtml(language || "text")}"><div class="code-bar"><span>${escapeHtml(language || "text")}</span><button type="button" data-copy-code>Copy code</button></div>${pre}</div>`;
 }
 
 class GuideRenderer extends Renderer {

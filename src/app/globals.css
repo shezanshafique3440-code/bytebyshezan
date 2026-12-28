@@ -328,10 +328,14 @@ mark, .highlight {
 .code-bar button:focus-visible, .prose pre:focus-visible { outline-offset: -3px; }
 /* Overrides the background that Shiki writes inline. */
 .prose pre { margin: 0; overflow-x: auto; padding: 1.25rem; background: none !important; font-size: 0.9375rem; line-height: 1.55; }
+/* Prompts and other plain text are sentences, so they wrap. Code scrolls. */
+[data-language="text"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .prose pre code { padding: 0; background: none; font-size: 1em; overflow-wrap: normal; }
 
 .table-scroll { overflow-x: auto; }
-.prose table { width: 100%; min-width: 34rem; border-collapse: collapse; font: 400 1rem/1.45 var(--sans); }
+.prose table { width: 100%; border-collapse: collapse; font: 400 1rem/1.45 var(--sans); }
+/* Two columns fit a phone. Wider tables keep a readable width and scroll. */
+.prose table:has(th:nth-child(3)) { min-width: 34rem; }
 .prose th, .prose td { padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .prose th { border-bottom: 2px solid var(--ink); }
 
