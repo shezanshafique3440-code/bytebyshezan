@@ -12,6 +12,8 @@ RAG, short for retrieval-augmented generation, means an AI looks up relevant inf
 
 I used this approach to build a support chatbot for an online marketplace. The brief had one strict rule: answer only from the store's own content, and say so when the answer isn't there. This guide follows one customer question through that kind of system.
 
+![Flow diagram. A customer's question goes to a search for the closest passages, then to a score check. If the best match scores high enough, the model writes an answer from the passages. If not, the customer gets a fixed reply and the model isn't called.](/images/guides/rag-flow.svg "One question's path through the chatbot. The score check decides whether the model is called at all.")
+
 ## Why a chatbot needs RAG
 
 Suppose a customer asks, "Can I return shoes I've worn once?"

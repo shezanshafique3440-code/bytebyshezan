@@ -1,5 +1,6 @@
 import Link from "@/components/link";
 import { JsonLd } from "@/components/json-ld";
+import { AuthorPhoto } from "@/components/author-photo";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
 import { pageMetadata } from "@/lib/metadata";
@@ -38,7 +39,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={personData()} />
-      <PageIntro title={`I’m ${author.name}`}>
+      <PageIntro title={`I’m ${author.name}`} media={<AuthorPhoto priority />}>
         I’m a freelance full stack web developer and AI engineer based in{" "}
         {author.location}, {author.country}.
       </PageIntro>

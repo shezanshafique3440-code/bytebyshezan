@@ -111,7 +111,9 @@ export const getGuides = cache(async (): Promise<Guide[]> => {
         ...rest,
         topic: topics.find(({ name }) => name === topic)!,
         minutes: Math.max(1, Math.round(content.trim().split(/\s+/).length / 220)),
-        ...(await renderMarkdown(content)),
+        ...(await renderMarkdown(content).catch((error: Error) => {
+          throw new Error(`content/guides/${rest.slug}.md: ${error.message}`);
+        })),
       })),
   );
   return guides.sort(

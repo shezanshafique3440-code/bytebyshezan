@@ -1,10 +1,20 @@
 import type { ReactNode } from "react";
 
-export function PageIntro({ title, children }: { title: string; children: ReactNode }) {
+type Props = {
+  title: string;
+  children: ReactNode;
+  /** Sits beside the title on wide screens and below it on narrow ones. */
+  media?: ReactNode;
+};
+
+export function PageIntro({ title, children, media }: Props) {
   return (
     <header className="wrap page-intro">
-      <h1>{title}</h1>
-      <p className="article-lead">{children}</p>
+      <div>
+        <h1>{title}</h1>
+        <p className="article-lead">{children}</p>
+      </div>
+      {media}
     </header>
   );
 }

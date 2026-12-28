@@ -50,7 +50,7 @@ export const siteConfig = {
   /** Full profile URLs. */
   social: {
     GitHub: "",
-    LinkedIn: "",
+    LinkedIn: "https://www.linkedin.com/in/shezan-shafique-676837436",
     X: "",
     YouTube: "",
   },

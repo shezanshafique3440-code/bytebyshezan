@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 366" fill="none" stroke-width="2" text-anchor="middle" font-size="13">
+  <g stroke="currentColor">
+    <rect x="50" y="1" width="240" height="56"/>
+    <rect x="50" y="85" width="240" height="56"/>
+    <rect x="50" y="169" width="240" height="56" style="fill:var(--marker,#ffdf3d)"/>
+    <rect x="1" y="291" width="160" height="74"/>
+    <rect x="179" y="291" width="160" height="74"/>
+    <path d="M170 57v20M170 141v20M170 225v22M81 283v-36h178v36"/>
+  </g>
+  <path fill="currentColor" d="M164 75h12l-6 9zM164 159h12l-6 9zM75 281h12l-6 9zM253 281h12l-6 9z"/>
+  <g fill="currentColor">
+    <g font-size="16" font-weight="700">
+      <text x="170" y="24">Question</text>
+      <text x="170" y="108">Search</text>
+      <text x="81" y="315">Answer</text>
+      <text x="259" y="315">Fixed reply</text>
+      <text x="100" y="272" font-size="14">Yes</text>
+      <text x="240" y="272" font-size="14">No</text>
+    </g>
+    <text x="170" y="44">A customer asks something</text>
+    <text x="170" y="128">Find the closest passages</text>
+    <text x="81" y="335">The model writes it</text>
+    <text x="81" y="352">from the passages</text>
+    <text x="259" y="335">Written by a person,</text>
+    <text x="259" y="352">no model call</text>
+  </g>
+  <g style="fill:var(--marker-ink,#0b1f3f)">
+    <text x="170" y="192" font-size="16" font-weight="700">Score check</text>
+    <text x="170" y="212">Is the best match good enough?</text>
+  </g>
+</svg>

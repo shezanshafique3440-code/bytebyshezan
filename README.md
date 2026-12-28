@@ -138,7 +138,15 @@ draft: true
 ---
 ```
 
-Every field is required.
+Every field is required. Add an image or diagram on a line of its own, with the file in `public/images/guides/`:
+
+```md
+![What the image shows, for people who can't see it](/images/guides/name.png "Optional caption")
+```
+
+The build stops if the description or file is missing. Resize photos and screenshots to about 1280px wide first, and remove private details. SVG diagrams are placed inside the page, so draw them with `currentColor` and they will follow dark mode. `public/images/guides/rag-flow.svg` is an example. Use only SVG files you trust, and don't use `id` attributes in them.
+
+The frontmatter fields are:
 
 | Field | Value |
 | --- | --- |

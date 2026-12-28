@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { imageSize } from "image-size";
 import { type Token, type Tokens, Parser, Renderer, marked } from "marked";
 import { bundledLanguages, codeToHtml } from "shiki";
 
@@ -19,6 +22,9 @@ function toText(tokens: Token[]): string {
         case "html":
         case "space":
           return " ";
+        // The caption is on the page, so it can be searched. The alt text isn't visible.
+        case "image":
+          return ` ${(token as Tokens.Image).title ?? ""} `;
         case "br":
           return " ";
         case "list":
@@ -79,6 +85,33 @@ async function renderCode({ text, lang }: Tokens.Code): Promise<string> {
   return `<div class="code-block" data-language="${escapeHtml(language || "text")}"><div class="code-bar"><span>${escapeHtml(language || "text")}</span><button type="button" data-copy-code>Copy code</button></div>${pre}</div>`;
 }
 
+/**
+ * An image on a line of its own, with an optional caption:
+ * ![Description for people who can't see it](/images/guides/name.png "Caption")
+ */
+function renderFigure({ href, text, title }: Tokens.Image): string {
+  const alt = text.trim();
+  if (!alt) throw new Error(`the image "${href}" needs a description in its square brackets`);
+  const file = path.join(process.cwd(), "public", href);
+  if (!href.startsWith("/images/") || !fs.existsSync(file)) {
+    throw new Error(`the image "${href}" must be a file in public/images/`);
+  }
+
+  const data = fs.readFileSync(file);
+  // SVG diagrams go into the page itself, so they follow dark mode and use its fonts.
+  const media = href.endsWith(".svg")
+    ? data
+        .toString("utf8")
+        .replace(/^[\s\S]*?<svg/, `<svg role="img" aria-label="${escapeHtml(alt)}"`)
+        .trim()
+    : (() => {
+        const { width, height } = imageSize(data);
+        return `<img src="${escapeHtml(href)}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
+      })();
+  const caption = title ? `<figcaption>${escapeHtml(title)}</figcaption>` : "";
+  return `<figure>${media}${caption}</figure>\n`;
+}
+
 class GuideRenderer extends Renderer {
   constructor(
     private ids: Map<Token, string>,
@@ -95,6 +128,18 @@ class GuideRenderer extends Renderer {
 
   code(token: Tokens.Code) {
     return this.codeBlocks.get(token) ?? super.code(token);
+  }
+
+  paragraph(token: Tokens.Paragraph) {
+    const [first, ...rest] = token.tokens;
+    return first?.type === "image" && rest.length === 0
+      ? renderFigure(first as Tokens.Image)
+      : super.paragraph(token);
+  }
+
+  // Reached only by an image inside a sentence, which has no room for a caption.
+  image({ href }: Tokens.Image): string {
+    throw new Error(`the image "${href}" must be on a line of its own`);
   }
 
   table(token: Tokens.Table) {

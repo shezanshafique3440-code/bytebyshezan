@@ -118,7 +118,7 @@ export default function PrivacyPage() {
 
       <Band id="links" title="Links to other sites">
         <p>
-          Guides may link to other websites. Those sites have their own privacy
+          This site links to other websites. Those sites have their own privacy
           policies.
         </p>
       </Band>

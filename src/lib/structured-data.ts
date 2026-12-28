@@ -1,4 +1,5 @@
 import { siteConfig, siteUrl, socialLinks } from "@/site.config";
+import { authorPhoto } from "@/lib/author-photo";
 import type { Guide } from "./guides";
 import { shareImage } from "./metadata";
 
@@ -16,6 +17,7 @@ export function personData() {
   return {
     "@context": context,
     ...authorReference,
+    ...(siteUrl && { image: siteUrl + authorPhoto.src }),
     jobTitle: author.role,
     address: {
       "@type": "PostalAddress",

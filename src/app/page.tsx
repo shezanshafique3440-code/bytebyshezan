@@ -1,4 +1,5 @@
 import Link from "@/components/link";
+import { AuthorPhoto } from "@/components/author-photo";
 import { GuideList } from "@/components/guide-list";
 import { JsonLd } from "@/components/json-ld";
 import { NoGuides } from "@/components/no-guides";
@@ -101,6 +102,7 @@ export default async function HomePage() {
       <section id="about" className="wrap band" aria-labelledby="about-title">
         <div className="band-intro">
           <h2 id="about-title">Who writes this</h2>
+          <AuthorPhoto />
         </div>
         <div className="about">
           <p>
