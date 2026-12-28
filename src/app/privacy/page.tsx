@@ -72,17 +72,24 @@ export default function PrivacyPage() {
         <p>
           They are added to the page address so you can share or return to a search.
           That means they can appear in your browser history, and reaching the page
-          again through that address sends them to the site’s host.
+          again through that address sends them to Cloudflare, which hosts the site.
         </p>
       </Band>
 
-      {/* UPDATE: name the host here once it is chosen, and link to its privacy policy. */}
+      {/*
+        UPDATE: change this if the site moves off Cloudflare. Also update the page if
+        you turn on Cloudflare features that measure visitors or set cookies, such as
+        Web Analytics or bot protection.
+      */}
       <Band id="hosting" title="Hosting logs">
         <p>
-          Like any website, this one is delivered by a hosting company. Its servers
-          receive your IP address, browser type and the address of each page you
-          open, and may keep them in logs for security and to run the service. The
-          host’s own policy decides how long those logs are kept.
+          This site is hosted by Cloudflare. Its servers receive your IP address,
+          browser type and the address of each page you open, and may keep them in
+          logs for security and to run the service.{" "}
+          <a href="https://www.cloudflare.com/privacypolicy/">
+            Cloudflare’s privacy policy
+          </a>{" "}
+          explains how it handles that information.
         </p>
         <p>
           Fonts and other files come from the same place as the site. No page

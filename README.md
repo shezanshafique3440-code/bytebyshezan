@@ -25,6 +25,10 @@ Also fill in `whatsapp` and `social` if you want them shown. Empty values are hi
 
 Every "Hire me" link opens the page set in `hirePage`.
 
+## Hosting
+
+The site is hosted on Cloudflare. The build command is `npm run build` and the output folder is `out`. `.node-version` holds the Node version the site was tested with.
+
 ## Pages
 
 | Page | File |
@@ -36,7 +40,7 @@ Every "Hire me" link opens the page set in `hirePage`.
 | Affiliate Disclosure | `src/app/affiliate-disclosure/page.tsx` |
 | 404 | `src/app/not-found.tsx` |
 
-Update the Privacy Policy before you add analytics, ads, a newsletter, a form or embedded content, and name your host there once you choose one. `UPDATE:` comments in the file mark what to change.
+Update the Privacy Policy before you add analytics, ads, a newsletter, a form or embedded content, or if you move off Cloudflare. `UPDATE:` comments in the file mark what to change.
 
 Update the Affiliate Disclosure before you publish the first affiliate link. Put "(affiliate link)" beside every such link, as that page promises.
 
