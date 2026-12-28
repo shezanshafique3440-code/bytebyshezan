@@ -11,7 +11,7 @@ export default function NotFound() {
         The address may be mistyped, or the page may have moved.
       </p>
       <p>
-        <Link href="/">See all guides</Link>
+        <Link href="/guides/">See all guides</Link>
       </p>
     </div>
   );

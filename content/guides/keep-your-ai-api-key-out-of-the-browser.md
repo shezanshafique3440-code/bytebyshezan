@@ -2,7 +2,10 @@
 title: "Keep your AI API key out of the browser"
 description: "Why a key in front-end code is a public key, and how to move the call to your server in Next.js."
 date: "2026-12-28"
-audience: "developers"
+updated: "2026-12-28"
+topic: "Build guides"
+featured: false
+draft: false
 ---
 
 Anything your front-end code can read, a visitor can read too. If you call an AI provider straight from the browser, your key is visible in the network tab. Someone can copy it and spend your credit.

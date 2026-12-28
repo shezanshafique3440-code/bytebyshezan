@@ -1,10 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
-
-export const audiences = ["business", "developers"] as const;
-export type Audience = (typeof audiences)[number];
+import { cache } from "react";
+import { type Heading, type Section, renderMarkdown } from "./markdown";
+import { type Topic, topics } from "./topics";
 
 export type Guide = {
   slug: string;
@@ -12,50 +11,121 @@ export type Guide = {
   description: string;
   /** YYYY-MM-DD */
   date: string;
-  audience: Audience;
+  /** YYYY-MM-DD */
+  updated: string;
+  topic: Topic;
+  featured: boolean;
+  draft: boolean;
   minutes: number;
   html: string;
+  headings: Heading[];
+  sections: Section[];
 };
 
 const directory = path.join(process.cwd(), "content/guides");
+const showDrafts = process.env.NODE_ENV !== "production";
 
-function readGuide(file: string): Guide {
-  const { data, content } = matter(
-    fs.readFileSync(path.join(directory, file), "utf8"),
+function isRealDate(value: string) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().startsWith(value)
   );
-
-  for (const field of ["title", "description", "date"]) {
-    if (typeof data[field] !== "string" || data[field] === "") {
-      throw new Error(`content/guides/${file}: "${field}" must be quoted text`);
-    }
-  }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
-    throw new Error(`content/guides/${file}: "date" must be "YYYY-MM-DD"`);
-  }
-  if (!audiences.includes(data.audience)) {
-    throw new Error(
-      `content/guides/${file}: "audience" must be one of ${audiences.join(", ")}`,
-    );
-  }
-
-  return {
-    slug: file.replace(/\.md$/, ""),
-    title: data.title,
-    description: data.description,
-    date: data.date,
-    audience: data.audience,
-    minutes: Math.max(1, Math.round(content.trim().split(/\s+/).length / 220)),
-    html: marked.parse(content, { async: false }),
-  };
 }
 
-/** All guides, newest first. */
-export function getGuides(): Guide[] {
-  return fs
-    .readdirSync(directory)
-    .filter((file) => file.endsWith(".md"))
-    .map(readGuide)
-    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+/** Returns the guide's details, or adds everything wrong with them to `problems`. */
+function readFrontmatter(data: Record<string, unknown>, problems: string[]) {
+  function read<T>(field: string, valid: (value: unknown) => value is T, rule: string) {
+    const value = data[field];
+    if (value === undefined || value === null || value === "") {
+      problems.push(`"${field}" is missing`);
+    } else if (!valid(value)) {
+      problems.push(`"${field}" ${rule}`);
+    }
+    return value as T;
+  }
+  const isText = (value: unknown): value is string =>
+    typeof value === "string" && value.trim() !== "";
+  const isDate = (value: unknown): value is string =>
+    typeof value === "string" && isRealDate(value);
+  const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
+  const isTopic = (value: unknown): value is Topic["name"] =>
+    topics.some(({ name }) => name === value);
+
+  const dateRule = 'must be a real date in quotes, like "2026-01-31"';
+  const fields = {
+    title: read("title", isText, "must be text in quotes"),
+    description: read("description", isText, "must be text in quotes"),
+    date: read("date", isDate, dateRule),
+    updated: read("updated", isDate, dateRule),
+    topic: read(
+      "topic",
+      isTopic,
+      `is ${JSON.stringify(data.topic)}, but must be one of: ${topics.map(({ name }) => name).join(", ")}`,
+    ),
+    featured: read("featured", isBoolean, "must be true or false, without quotes"),
+    draft: read("draft", isBoolean, "must be true or false, without quotes"),
+  };
+  if (isDate(fields.date) && isDate(fields.updated) && fields.updated < fields.date) {
+    problems.push('"updated" is earlier than "date"');
+  }
+  return fields;
+}
+
+/** Guides that may be shown, newest first. Drafts are included only in development. */
+export const getGuides = cache(async (): Promise<Guide[]> => {
+  const files = fs.existsSync(directory)
+    ? fs.readdirSync(directory).filter((file) => file.endsWith(".md"))
+    : [];
+
+  // Every file is checked, drafts included, so one build reports every mistake.
+  const errors: string[] = [];
+  const valid = files.flatMap((file) => {
+    const problems: string[] = [];
+    const slug = file.replace(/\.md$/, "");
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+      problems.push("the filename must use only lowercase letters, numbers and hyphens");
+    }
+    try {
+      const { data, content } = matter(
+        fs.readFileSync(path.join(directory, file), "utf8"),
+        {}, // Passing options turns off gray-matter's cache, which hides repeat YAML errors.
+      );
+      const fields = readFrontmatter(data, problems);
+      if (problems.length === 0) return [{ slug, content, ...fields }];
+    } catch (error) {
+      problems.push(`the frontmatter can't be read: ${(error as Error).message}`);
+    }
+    errors.push(...problems.map((problem) => `  content/guides/${file}: ${problem}`));
+    return [];
+  });
+  if (errors.length > 0) {
+    throw new Error(`Fix these guides and build again:\n${errors.join("\n")}`);
+  }
+
+  const guides = await Promise.all(
+    valid
+      .filter(({ draft }) => showDrafts || !draft)
+      .map(async ({ content, topic, ...rest }) => ({
+        ...rest,
+        topic: topics.find(({ name }) => name === topic)!,
+        minutes: Math.max(1, Math.round(content.trim().split(/\s+/).length / 220)),
+        ...(await renderMarkdown(content)),
+      })),
+  );
+  return guides.sort(
+    (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
+  );
+});
+
+/** Guides on the same topic first, then the newest from other topics. */
+export function getRelated(guide: Guide, guides: Guide[], limit = 3): Guide[] {
+  const others = guides.filter(({ slug }) => slug !== guide.slug);
+  return [
+    ...others.filter(({ topic }) => topic === guide.topic),
+    ...others.filter(({ topic }) => topic !== guide.topic),
+  ].slice(0, limit);
 }
 
 export function formatDate(date: string): string {

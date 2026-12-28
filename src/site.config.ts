@@ -1,3 +1,5 @@
+import { topics } from "./lib/topics";
+
 /**
  * Everything about the site's identity lives here.
  * Leave a value as "" and the site hides whatever depends on it.
@@ -11,8 +13,11 @@ export const siteConfig = {
   /** Full live address with https:// and no trailing slash. Used for canonical and social URLs. */
   url: "",
 
-  /** Public contact address. Shown in the footer and the About section. */
-  email: "",
+  /** Public contact address. Shown in the footer, the About section and "Hire me". */
+  email: "shezanshafique3440@gmail.com",
+
+  /** Path of the Hire me page, such as "/hire/". While blank, "Hire me" links to the email. */
+  hirePage: "",
 
   author: {
     name: "Shezan Shafique",
@@ -29,12 +34,18 @@ export const siteConfig = {
   },
 
   nav: [
-    { label: "For business", href: "/#business" },
-    { label: "For developers", href: "/#developers" },
+    { label: "All guides", href: "/guides/" },
+    ...topics.map(({ name, slug }) => ({ label: name, href: `/topics/${slug}/` })),
     { label: "About", href: "/#about" },
+    { label: "Search", href: "/search/" },
   ],
 };
 
 export const socialLinks = Object.entries(siteConfig.social)
   .filter(([, href]) => href !== "")
   .map(([label, href]) => ({ label, href }));
+
+export const hireHref =
+  siteConfig.hirePage ||
+  (siteConfig.email &&
+    `mailto:${siteConfig.email}?subject=${encodeURIComponent("Project enquiry")}`);

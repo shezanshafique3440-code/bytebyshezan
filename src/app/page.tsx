@@ -1,27 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { type Audience, formatDate, getGuides } from "@/lib/guides";
+import { GuideList } from "@/components/guide-list";
+import { NoGuides } from "@/components/no-guides";
+import { getGuides } from "@/lib/guides";
+import { topics } from "@/lib/topics";
 import { siteConfig, socialLinks } from "@/site.config";
 
 export const metadata: Metadata = {
   alternates: siteConfig.url ? { canonical: "/" } : undefined,
 };
 
-const sections: { id: Audience; title: string; intro: string }[] = [
-  {
-    id: "business",
-    title: "For your business",
-    intro: "Everyday jobs you can hand to AI, and the ones to keep. No code needed.",
-  },
-  {
-    id: "developers",
-    title: "For your code",
-    intro: "Add AI features to real apps. You only need some basic JavaScript.",
-  },
-];
+/** Each topic lists this many guides, featured ones first. */
+const guidesPerTopic = 3;
 
-export default function HomePage() {
-  const guides = getGuides();
+export default async function HomePage() {
+  const guides = await getGuides();
   const { author, email } = siteConfig;
 
   return (
@@ -37,10 +30,10 @@ export default function HomePage() {
           </p>
           <ul className="hero-links">
             <li>
-              <a href="#business">I run a business</a>
+              <a href="#ai-for-business">I run a business</a>
             </li>
             <li>
-              <a href="#developers">I’m learning to code</a>
+              <a href="#build-guides">I’m learning to code</a>
             </li>
           </ul>
         </div>
@@ -68,31 +61,34 @@ export default function HomePage() {
         </figure>
       </section>
 
-      {sections.map(({ id, title, intro }) => {
-        const matching = guides.filter((guide) => guide.audience === id);
+      {topics.map((topic) => {
+        const matching = guides
+          .filter((guide) => guide.topic === topic)
+          .sort((a, b) => Number(b.featured) - Number(a.featured));
         return (
-          <section key={id} id={id} className="wrap band" aria-labelledby={`${id}-title`}>
+          <section
+            key={topic.slug}
+            id={topic.slug}
+            className="wrap band"
+            aria-labelledby={`${topic.slug}-title`}
+          >
             <div className="band-intro">
-              <h2 id={`${id}-title`}>{title}</h2>
-              <p>{intro}</p>
+              <h2 id={`${topic.slug}-title`}>{topic.name}</h2>
+              <p>{topic.intro}</p>
             </div>
             {matching.length > 0 ? (
-              <ul className="guide-list">
-                {matching.map((guide) => (
-                  <li key={guide.slug}>
-                    <h3>
-                      <Link href={`/guides/${guide.slug}/`}>{guide.title}</Link>
-                    </h3>
-                    <p>{guide.description}</p>
-                    <p className="meta">
-                      <time dateTime={guide.date}>{formatDate(guide.date)}</time>,{" "}
-                      {guide.minutes} min read
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <GuideList guides={matching.slice(0, guidesPerTopic)} showFeatured />
+                {matching.length > guidesPerTopic && (
+                  <p className="article-back">
+                    <Link href={`/topics/${topic.slug}/`}>
+                      All {matching.length} guides in {topic.name}
+                    </Link>
+                  </p>
+                )}
+              </div>
             ) : (
-              <p>The first guide for this section is on its way.</p>
+              <NoGuides topic={topic} guides={guides} />
             )}
           </section>
         );

@@ -2,7 +2,10 @@
 title: "Draft customer replies with AI that still sound like you"
 description: "Build one reusable prompt from emails you have already sent, then keep a person in charge of the send button."
 date: "2026-12-28"
-audience: "business"
+updated: "2026-12-28"
+topic: "AI for business"
+featured: false
+draft: false
 ---
 
 AI tools write polite, generic email by default. To get something closer to your own voice, show the tool how you write and give it the facts it needs.

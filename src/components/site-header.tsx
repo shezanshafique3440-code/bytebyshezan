@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/site.config";
 import { ThemeToggle } from "./theme-toggle";
@@ -8,6 +9,7 @@ import { Wordmark } from "./wordmark";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -31,7 +33,11 @@ export function SiteHeader() {
           <ul>
             {siteConfig.nav.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} onClick={() => setOpen(false)}>
+                <Link
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
                   {label}
                 </Link>
               </li>
