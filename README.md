@@ -114,6 +114,7 @@ Update the Affiliate Disclosure before you publish the first affiliate link. Put
 - **Share image:** drawn at build time by `src/app/share-image.png/route.site.tsx`.
 - **Sitemap and RSS:** guides are added automatically and drafts are left out. Add any other new page to the list in `src/app/sitemap.xml/route.site.ts`.
 - **Search page:** marked `noindex`, which covers every `/search/?q=` address. Don't block it in `robots.txt`, or search engines won't see the `noindex`.
+- **Google Search Console:** `googleVerification` in `src/site.config.ts` adds the verification tag to the homepage. Keep it there permanently, because removing it can end your Search Console access. A custom domain may need its own code.
 - **Icons:** `src/app/icon.svg` is the source. If you change it, export new versions of `favicon.ico` and `apple-icon.png` in `src/app/`, and `icon-192.png` and `icon-512.png` in `public/`.
 
 Files ending in `.site.ts` or `.site.tsx` are built only when `url` is set. `next.config.ts` controls this.

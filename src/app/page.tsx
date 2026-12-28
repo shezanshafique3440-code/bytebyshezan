@@ -8,7 +8,10 @@ import { websiteData } from "@/lib/structured-data";
 import { topics } from "@/lib/topics";
 import { hireHref, siteConfig } from "@/site.config";
 
-export const metadata = pageMetadata("", siteConfig.description, "/");
+export const metadata = {
+  ...pageMetadata("", siteConfig.description, "/"),
+  verification: { google: siteConfig.googleVerification || undefined },
+};
 
 /** Each topic lists this many guides, featured ones first. */
 const guidesPerTopic = 3;

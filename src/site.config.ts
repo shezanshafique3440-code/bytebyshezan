@@ -18,6 +18,12 @@ export const siteConfig = {
   // Temporary workers.dev address until there is a custom domain. See "Hosting" in README.md.
   url: "https://bytebyshezan.shezannn654.workers.dev",
 
+  /**
+   * Google Search Console verification code, shown in the homepage head.
+   * Keep it: removing it can end Search Console access.
+   */
+  googleVerification: "5HVp3j6yr1KMeGjXYPmlCHMXORLw6FGqYdgrpHXT6-I",
+
   /** Public contact address. Shown in the footer, the About section and "Hire me". */
   email: "shezanshafique3440@gmail.com",
 
