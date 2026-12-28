@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { JsonLd } from "@/components/json-ld";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";

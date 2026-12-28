@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
 import { formatDate } from "@/lib/guides";
@@ -85,7 +85,8 @@ export default function PrivacyPage() {
         <p>
           This site is hosted by Cloudflare. Its servers receive your IP address,
           browser type and the address of each page you open, and may keep them in
-          logs for security and to run the service.{" "}
+          logs for security and to run the service. If something fails to load, your
+          browser may also send Cloudflare a short error report.{" "}
           <a href="https://www.cloudflare.com/privacypolicy/">
             Cloudflare’s privacy policy
           </a>{" "}

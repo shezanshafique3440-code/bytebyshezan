@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Suspense } from "react";
 import { Search, SearchPlaceholder } from "@/components/search";
 import { pageMetadata } from "@/lib/metadata";

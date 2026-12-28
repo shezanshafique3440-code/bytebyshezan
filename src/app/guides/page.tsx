@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { GuideList } from "@/components/guide-list";
 import { NoGuides } from "@/components/no-guides";
 import { getGuides } from "@/lib/guides";

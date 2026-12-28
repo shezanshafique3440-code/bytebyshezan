@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { hireHref, siteConfig, siteUrl, socialLinks, whatsappHref } from "@/site.config";
 import { Wordmark } from "./wordmark";
 

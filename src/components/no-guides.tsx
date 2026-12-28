@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import type { Guide } from "@/lib/guides";
 import { type Topic, topics } from "@/lib/topics";
 import { siteConfig } from "@/site.config";

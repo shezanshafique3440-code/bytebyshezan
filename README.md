@@ -37,6 +37,8 @@ The site deploys to Cloudflare Workers static assets. `wrangler.jsonc` tells Clo
 
 `.node-version` holds the Node version the site was tested with.
 
+For links within the site, use `Link` from `src/components/link.tsx`, not `next/link`. The file explains why.
+
 ### Change to a custom domain
 
 1. Add the domain to your Cloudflare account.
