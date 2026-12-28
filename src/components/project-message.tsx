@@ -110,7 +110,7 @@ export function ProjectMessage({
       </Field>
 
       <Field id="message-preview" label="Your message">
-        {(control) => <textarea {...control} value={message} rows={12} readOnly />}
+        {(control) => <textarea {...control} value={message} rows={8} readOnly />}
       </Field>
       <div className="actions">
         {email && (

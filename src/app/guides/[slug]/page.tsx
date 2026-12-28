@@ -44,8 +44,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuidePage({ params }: Props) {
   const guide = await findGuide(params);
   const guides = await getGuides();
-  const related = getRelated(guide, guides);
   const { previous, next } = getNeighbours(guide, guides);
+  // The previous and next guides are linked just above, so they aren't repeated.
+  const related = getRelated(
+    guide,
+    guides.filter((other) => other !== previous && other !== next),
+  );
   const { author } = siteConfig;
 
   return (

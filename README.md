@@ -108,11 +108,17 @@ Push, then open an old guide link and check that it lands on the same guide at t
 
 ### Homepage
 
-"Start here" lists guides by filename in `src/components/start-here.tsx`. Drafts and missing guides are skipped.
+Three full-width moments (white hero, navy calculator, yellow "Have something to build?") sit between quiet sections. The lead guide is the newest one with `featured: true`, and the rest follow as a short list. To give another lead guide a drawing, add it to `src/components/guide-highlights.tsx`. A guide without one still works.
+
+The homepage calculator uses the same formulas as the full one, with the bot's share and the tool price fixed to the example numbers in `src/lib/chatbot-cost.ts`.
+
+### Illustrations
+
+The drawings in `src/components/illustrations/` are SVG components that follow dark mode through the `--art-*` colours in `globals.css`. `src/components/project-visual.tsx` matches them to projects and captions them as illustrations. If you replace one with a real screenshot, change its caption too.
 
 ### Tools
 
-The calculator's formulas are in `src/lib/chatbot-cost.ts`, and its example numbers are in `src/components/chatbot-calculator.tsx`. If you change a formula, update the explanation on the page too.
+The calculator's formulas are in `src/lib/chatbot-cost.ts`, and its example numbers are there too. If you change a formula, update the explanation on the page too.
 
 The message builder on the Hire me page offers the services in `src/lib/services.ts`. Its WhatsApp button appears once `whatsapp` is set in `src/site.config.ts`.
 
@@ -174,7 +180,7 @@ The frontmatter fields are:
 | `title`, `description` | Text in quotes |
 | `date`, `updated` | A date in quotes, `"YYYY-MM-DD"`. `updated` can't be earlier than `date`. For a new guide, use the same date in both. |
 | `topic` | `"AI for business"`, `"Build guides"` or `"AI concepts"` |
-| `featured` | `true` puts the guide first in its topic on the homepage, with a "Featured" label |
+| `featured` | `true` makes the guide a candidate for the large lead spot on the homepage. The newest one wins. |
 | `draft` | `true` leaves the guide out of the production build, including search and related guides |
 
 If anything is missing or invalid, the build stops and lists every problem by file. Drafts are checked too. The build still works when no guides are published.
@@ -202,7 +208,7 @@ Share links, the author box and previous and next guides are added automatically
 
 ## Topics
 
-Topics live in `src/lib/topics.ts`. Adding one there creates its page, homepage section and footer link.
+Topics live in `src/lib/topics.ts`. Adding one there creates its page and footer link.
 
 ## Search
 

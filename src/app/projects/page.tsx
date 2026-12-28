@@ -1,4 +1,4 @@
-import { ProjectList } from "@/components/project-list";
+import { ProjectRows } from "@/components/project-rows";
 import { pageMetadata } from "@/lib/metadata";
 import { projects } from "@/lib/projects";
 import { siteConfig } from "@/site.config";
@@ -18,7 +18,7 @@ export default function ProjectsPage() {
         and the limits.
       </p>
       <div className="listing">
-        <ProjectList projects={projects} headingLevel="h2" />
+        <ProjectRows projects={projects} headingLevel="h2" />
       </div>
     </div>
   );

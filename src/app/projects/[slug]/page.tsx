@@ -4,6 +4,7 @@ import { Band } from "@/components/band";
 import { JsonLd } from "@/components/json-ld";
 import Link from "@/components/link";
 import { PageIntro } from "@/components/page-intro";
+import { ProjectVisual } from "@/components/project-visual";
 import { getGuides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import { caseStudies } from "@/lib/projects";
@@ -44,7 +45,9 @@ export default async function ProjectPage({ params }: Props) {
           { name: project.name, path: `/projects/${project.slug}/` },
         ])}
       />
-      <PageIntro title={project.name}>{project.description}</PageIntro>
+      <PageIntro title={project.name} media={<ProjectVisual slug={project.slug} />}>
+        {project.description}
+      </PageIntro>
 
       {about && (
         <Band id="about" title="About the project">

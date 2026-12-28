@@ -1,19 +1,15 @@
 import Link from "@/components/link";
-import { ProjectList } from "@/components/project-list";
+import { ProjectRows } from "@/components/project-rows";
 import { selectedProjects } from "@/lib/projects";
 
 export function SelectedProjects() {
   return (
-    <section id="projects" className="wrap band" aria-labelledby="projects-title">
-      <div className="band-intro">
+    <section id="projects" className="wrap quiet" aria-labelledby="projects-title">
+      <div className="section-head">
         <h2 id="projects-title">Selected projects</h2>
+        <Link href="/projects/">See all projects</Link>
       </div>
-      <div>
-        <ProjectList projects={selectedProjects} />
-        <p className="article-back">
-          <Link href="/projects/">See all projects</Link>
-        </p>
-      </div>
+      <ProjectRows projects={selectedProjects} />
     </section>
   );
 }

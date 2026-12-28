@@ -2,6 +2,15 @@
 
 export const calculatorPath = "/tools/chatbot-cost-calculator/";
 
+/** Starting numbers for both calculators, always labelled as examples. */
+export const exampleValues = {
+  conversations: "200",
+  percentage: "60",
+  minutes: "4",
+  hourlyValue: "20",
+  toolPrice: "50",
+};
+
 export type Parsed = { value: number; error?: undefined } | { value?: undefined; error: string };
 
 /** Reads what someone typed, allowing "$2,400", "60%" and spaces around it. */
@@ -53,4 +62,13 @@ export function formatMoney(value: number): string {
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(cents / 100);
+}
+
+/** "$110 gain", with the word carrying the meaning instead of a colour. */
+export function describeGain(gain: number) {
+  const cents = Math.round(gain * 100);
+  if (cents === 0) return { label: "Monthly gain or loss", text: "Breaks even" };
+  return cents > 0
+    ? { label: "Monthly gain", text: formatMoney(gain) }
+    : { label: "Monthly loss", text: formatMoney(gain) };
 }

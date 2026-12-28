@@ -1,21 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   breakEvenMonths,
+  describeGain,
+  exampleValues,
   formatMoney,
   formatNumber,
   monthlyResult,
   parseAmount,
 } from "@/lib/chatbot-cost";
+import { useAnnouncement } from "@/lib/use-announcement";
 import { Field } from "./field";
 
 const examples = {
-  conversations: "200",
-  percentage: "60",
-  minutes: "4",
-  hourlyValue: "20",
-  toolPrice: "50",
+  ...exampleValues,
   readyMadePrice: "",
   customRunningCost: "",
   buildQuote: "",
@@ -51,15 +50,6 @@ const comparison: Question[] = [
   { name: "buildQuote", label: "Custom build quote ($)", hint: "Paid once." },
 ];
 
-/** "$110 gain", with the word carrying the meaning instead of a colour. */
-function describeGain(gain: number) {
-  const cents = Math.round(gain * 100);
-  if (cents === 0) return { label: "Monthly gain or loss", text: "Breaks even" };
-  return cents > 0
-    ? { label: "Monthly gain", text: formatMoney(gain) }
-    : { label: "Monthly loss", text: formatMoney(gain) };
-}
-
 function describeBreakEven(months: number | null) {
   if (months === null) {
     return "Custom will not pay for itself on cost, because it doesn’t cost less to run each month.";
@@ -72,8 +62,6 @@ function describeBreakEven(months: number | null) {
 
 export function ChatbotCalculator() {
   const [values, setValues] = useState(examples);
-  const [touched, setTouched] = useState(false);
-  const [announcement, setAnnouncement] = useState("");
 
   const parse = ({ name, max }: Question) => parseAmount(values[name], max);
   const amount = (name: Name) => parseAmount(values[name]).value ?? 0;
@@ -106,13 +94,7 @@ export function ChatbotCalculator() {
     comparisonReady ? breakEven : "",
   ].join(" ");
 
-  // The visible results change at once. Screen readers hear them after a pause, so
-  // typing isn't interrupted at every digit.
-  useEffect(() => {
-    if (!touched) return;
-    const timer = setTimeout(() => setAnnouncement(summary), 900);
-    return () => clearTimeout(timer);
-  }, [summary, touched]);
+  const [announcement, startAnnouncing] = useAnnouncement(summary);
 
   const renderQuestion = (question: Question, optional = false) => {
     const { name, label, hint } = question;
@@ -135,7 +117,7 @@ export function ChatbotCalculator() {
             value={values[name]}
             onChange={(event) => {
               setValues({ ...values, [name]: event.target.value });
-              setTouched(true);
+              startAnnouncing();
             }}
           />
         )}

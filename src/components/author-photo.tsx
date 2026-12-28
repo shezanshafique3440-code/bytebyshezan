@@ -1,6 +1,6 @@
 import { authorPhoto } from "@/lib/author-photo";
 
-const widths = { large: "280px", medium: "208px", small: "96px" };
+const widths = { large: "280px", medium: "320px", small: "96px" };
 
 /** The large size sits at the top of a page, so it loads straight away. */
 export function AuthorPhoto({ size }: { size: keyof typeof widths }) {

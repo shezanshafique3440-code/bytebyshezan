@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   breakEvenMonths,
+  describeGain,
   formatMoney,
   formatNumber,
   monthlyResult,
@@ -46,4 +47,10 @@ test("money shows cents only when there are some", () => {
   assert.equal(formatMoney(2400), "$2,400");
   assert.equal(formatMoney(12.5), "$12.50");
   assert.equal(formatMoney(-40), "$40");
+});
+
+test("a result is named as a gain, a loss or neither", () => {
+  assert.deepEqual(describeGain(110), { label: "Monthly gain", text: "$110" });
+  assert.deepEqual(describeGain(-40), { label: "Monthly loss", text: "$40" });
+  assert.equal(describeGain(0.001).text, "Breaks even");
 });
