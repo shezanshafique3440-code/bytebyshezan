@@ -15,7 +15,8 @@ export const siteConfig = {
    * While blank, the build leaves out everything that needs a full address:
    * canonical links, share images, sitemap.xml, feed.xml and some structured data.
    */
-  url: "",
+  // Temporary workers.dev address until there is a custom domain. See "Hosting" in README.md.
+  url: "https://bytebyshezan.shezannn654.workers.dev",
 
   /** Public contact address. Shown in the footer, the About section and "Hire me". */
   email: "shezanshafique3440@gmail.com",

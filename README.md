@@ -27,7 +27,68 @@ Every "Hire me" link opens the page set in `hirePage`.
 
 ## Hosting
 
-The site is hosted on Cloudflare. The build command is `npm run build` and the output folder is `out`. `.node-version` holds the Node version the site was tested with.
+The site deploys to Cloudflare Workers static assets. `wrangler.jsonc` tells Cloudflare to serve the `out` folder and to use `404.html` for missing pages. No server code runs.
+
+| Cloudflare build setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+`.node-version` holds the Node version the site was tested with.
+
+### Change to a custom domain
+
+1. Add the domain to your Cloudflare account.
+2. In the Worker's settings, open **Domains & Routes** and add it as a custom domain. Wait until the site opens there.
+3. Change `url` in `src/site.config.ts` to the new address and push. Canonical links, share images, the sitemap, RSS and `robots.txt` all follow it.
+4. Add the redirect below, so old links keep working.
+5. Submit the new `sitemap.xml` in Google Search Console.
+
+### Redirect the old address
+
+Do this only once the new domain works, because browsers remember permanent redirects. Cloudflare's Redirect Rules don't cover `workers.dev` addresses, so a small Worker does it instead.
+
+Create `worker.ts` next to `wrangler.jsonc`:
+
+```ts
+import { siteUrl } from "./src/site.config";
+
+type Env = { ASSETS: { fetch(request: Request): Promise<Response> } };
+
+const worker = {
+  fetch(request: Request, env: Env) {
+    const { hostname, pathname, search } = new URL(request.url);
+    if (hostname.endsWith(".workers.dev")) {
+      return Response.redirect(siteUrl + pathname + search, 301);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
+
+export default worker;
+```
+
+Then change `wrangler.jsonc` to:
+
+```jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bytebyshezan",
+  "compatibility_date": "2026-12-17",
+  "main": "./worker.ts",
+  // Keeps the old address switched on, so it can redirect.
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
+```
+
+Push, then open an old guide link and check that it lands on the same guide at the new domain. Keep the Worker's name, because the old address depends on it. Every request now runs the Worker, so it counts towards your plan's Workers request limit. Preview addresses on `workers.dev` will redirect too.
 
 ## Pages
 
