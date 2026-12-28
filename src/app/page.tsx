@@ -4,6 +4,8 @@ import { GuideList } from "@/components/guide-list";
 import { JsonLd } from "@/components/json-ld";
 import { NoGuides } from "@/components/no-guides";
 import { SelectedProjects } from "@/components/selected-projects";
+import { StartHere } from "@/components/start-here";
+import { calculatorPath } from "@/lib/chatbot-cost";
 import { getGuides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import { websiteData } from "@/lib/structured-data";
@@ -36,10 +38,10 @@ export default async function HomePage() {
           </p>
           <ul className="hero-links">
             <li>
-              <a href="#ai-for-business">I run a business</a>
+              <a href="#start-business">I run a business</a>
             </li>
             <li>
-              <a href="#build-guides">I’m learning to code</a>
+              <a href="#start-developer">I’m learning to code</a>
             </li>
           </ul>
         </div>
@@ -65,6 +67,28 @@ export default async function HomePage() {
             <li>What to do when unsure</li>
           </ol>
         </figure>
+        <p className="hero-statement">
+          I write practical AI guides, and I build AI chatbots, automations and web apps.
+        </p>
+      </section>
+
+      <StartHere guides={guides} />
+
+      <section id="calculator" className="wrap band" aria-labelledby="calculator-title">
+        <div className="band-intro">
+          <h2 id="calculator-title">Would a chatbot pay for itself?</h2>
+        </div>
+        <div className="about">
+          <p>
+            Enter how many conversations you handle and what your time is worth. The
+            calculator estimates the hours saved and your monthly gain or loss.
+          </p>
+          <ul className="inline-links">
+            <li>
+              <Link href={calculatorPath}>Open the chatbot cost calculator</Link>
+            </li>
+          </ul>
+        </div>
       </section>
 
       {topics.map((topic) => {
@@ -105,7 +129,7 @@ export default async function HomePage() {
       <section id="about" className="wrap band" aria-labelledby="about-title">
         <div className="band-intro">
           <h2 id="about-title">Who writes this</h2>
-          <AuthorPhoto />
+          <AuthorPhoto size="medium" />
         </div>
         <div className="about">
           <p>
@@ -118,17 +142,29 @@ export default async function HomePage() {
             <li>
               <Link href="/about/">More about me</Link>
             </li>
-            {hireHref && (
-              <li>
-                <Link href={hireHref}>Hire me</Link>
-              </li>
-            )}
             <li>
               <Link href="/contact/">Contact</Link>
             </li>
           </ul>
         </div>
       </section>
+
+      {hireHref && (
+        <section id="hire" className="wrap band" aria-labelledby="hire-title">
+          <div className="band-intro">
+            <h2 id="hire-title">Have something to build?</h2>
+          </div>
+          <div className="about">
+            <p>
+              I take on AI chatbots, AI automation and full stack web apps. Tell me the
+              problem, and we’ll work out what to build before you commit to anything.
+            </p>
+            <Link className="button" href={hireHref}>
+              Hire me
+            </Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }

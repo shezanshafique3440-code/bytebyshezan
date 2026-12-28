@@ -6,6 +6,10 @@ updated: "2026-12-28"
 topic: "AI concepts"
 featured: false
 draft: true
+inShort:
+  - "The first thing a busy reader should remember."
+  - "The second thing."
+  - "The third thing."
 ---
 
 Open with the problem this guide solves and who it is for. Two or three sentences is enough.

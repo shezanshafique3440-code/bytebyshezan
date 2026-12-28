@@ -11,6 +11,7 @@ Practical AI guides for small business owners and beginner developers. Built wit
 | `npm run preview` | Serves the built `out/` folder |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
+| `npm test` | Unit tests for the calculator maths and the message builder. Needs the Node version in `.node-version`. |
 
 ## Before you publish
 
@@ -96,6 +97,7 @@ Push, then open an old guide link and check that it lands on the same guide at t
 
 | Page | File |
 | --- | --- |
+| Chatbot cost calculator | `src/app/tools/chatbot-cost-calculator/page.tsx` |
 | Projects and case studies | `src/lib/projects.ts` |
 | About | `src/app/about/page.tsx` |
 | Hire me | `src/app/hire/page.tsx` |
@@ -103,6 +105,18 @@ Push, then open an old guide link and check that it lands on the same guide at t
 | Privacy Policy | `src/app/privacy/page.tsx` |
 | Affiliate Disclosure | `src/app/affiliate-disclosure/page.tsx` |
 | 404 | `src/app/not-found.tsx` |
+
+### Homepage
+
+"Start here" lists guides by filename in `src/components/start-here.tsx`. Drafts and missing guides are skipped.
+
+### Tools
+
+The calculator's formulas are in `src/lib/chatbot-cost.ts`, and its example numbers are in `src/components/chatbot-calculator.tsx`. If you change a formula, update the explanation on the page too.
+
+The message builder on the Hire me page offers the services in `src/lib/services.ts`. Its WhatsApp button appears once `whatsapp` is set in `src/site.config.ts`.
+
+Neither tool stores or sends anything, and the Privacy Policy says so. Update that page before changing this.
 
 ### Projects
 
@@ -117,7 +131,7 @@ Update the Affiliate Disclosure before you publish the first affiliate link. Put
 ## Search engines and sharing
 
 - **Page tags:** `pageMetadata()` in `src/lib/metadata.ts` writes the title, description, canonical, Open Graph and Twitter tags. Use it for every new page, with a title and description no other page has.
-- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), BlogPosting (guides), CreativeWork (case studies) and BreadcrumbList (guides and case studies) from the site config and frontmatter.
+- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), BlogPosting (guides), CreativeWork (case studies), WebApplication (calculator) and BreadcrumbList (guides and case studies) from the site config and frontmatter.
 - **Share image:** drawn at build time by `src/app/share-image.png/route.site.tsx`.
 - **Sitemap and RSS:** guides are added automatically and drafts are left out. Add any other new page to the list in `src/app/sitemap.xml/route.site.ts`.
 - **Search page:** marked `noindex`, which covers every `/search/?q=` address. Don't block it in `robots.txt`, or search engines won't see the `noindex`.
@@ -168,6 +182,23 @@ If anything is missing or invalid, the build stops and lists every problem by fi
 The site hides drafts, but the files are still readable by anyone who can see this repository.
 
 The table of contents, heading links, reading time, related guides and syntax highlighting are generated from the Markdown. Raw HTML in Markdown is not sanitised, so only add content you trust.
+
+Two more fields are optional:
+
+| Field | Value |
+| --- | --- |
+| `inShort` | A list of exactly 3 points in quotes, shown in the "In short" box |
+| `calculator` | `true` links the guide to the chatbot cost calculator, and the calculator back to it |
+
+```md
+inShort:
+  - "First point."
+  - "Second point."
+  - "Third point."
+calculator: true
+```
+
+Share links, the author box and previous and next guides are added automatically.
 
 ## Topics
 

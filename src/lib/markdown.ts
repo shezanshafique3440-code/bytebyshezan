@@ -10,7 +10,7 @@ export type Heading = { id: string; text: string; depth: number };
 export type Section = { id: string; heading: string; text: string };
 
 /** Ids the page layout already uses, so a heading can't take them. */
-const layoutIds = ["main", "site-nav", "toc-title", "related-title", "hire-title"];
+const layoutIds = ["main", "site-nav", "toc-title", "related-title", "hire-title", "in-short-title", "share-title", "author-title"];
 
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);

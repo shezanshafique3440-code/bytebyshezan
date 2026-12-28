@@ -6,6 +6,11 @@ updated: "2026-12-28"
 topic: "AI for business"
 featured: false
 draft: false
+inShort:
+  - "Give the tool three of your own replies, so it can match your tone and length."
+  - "List the facts it may use, and tell it not to guess when they don't cover the question."
+  - "Check every draft for facts, promises and tone before you send it."
+calculator: true
 ---
 
 AI tools write polite, generic email by default. To get something closer to your own voice, show the tool how you write and give it the facts it needs.

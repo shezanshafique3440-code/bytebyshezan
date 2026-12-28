@@ -6,13 +6,18 @@ updated: "2026-12-28"
 topic: "AI concepts"
 featured: false
 draft: false
+inShort:
+  - "RAG looks up relevant passages in your own content before the AI answers."
+  - "Check the best match first, and send a fixed reply when nothing scores high enough."
+  - "It doesn't fix wrong or out-of-date pages, so clean up your content before you build."
+calculator: true
 ---
 
 RAG, short for retrieval-augmented generation, means an AI looks up relevant information before it answers. Instead of relying on what the model learned in training, you search your own content, hand the best matches to the model and ask it to answer from those.
 
 I used this approach to build a support chatbot for an online marketplace. The brief had one strict rule: answer only from the store's own content, and say so when the answer isn't there. This guide follows one customer question through that kind of system.
 
-![Flow diagram. A customer's question goes to a search for the closest passages, then to a score check. If the best match scores high enough, the model writes an answer from the passages. If not, the customer gets a fixed reply and the model isn't called.](/images/guides/rag-flow.svg "One question's path through the chatbot. The score check decides whether the model is called at all.")
+![Flow diagram. A customer's question goes to a search for the closest passages, then to a score check. If the best match scores high enough, the model writes an answer from the passages and shows its sources. If not, the customer gets a fixed reply and the model isn't called.](/images/guides/rag-flow.svg "One question's path through the chatbot. The score check decides whether the model is called at all.")
 
 ## Why a chatbot needs RAG
 

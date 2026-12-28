@@ -1,6 +1,7 @@
 import Link from "@/components/link";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
+import { calculatorPath } from "@/lib/chatbot-cost";
 import { formatDate } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig, whatsappHref } from "@/site.config";
@@ -20,8 +21,8 @@ export default function PrivacyPage() {
   return (
     <>
       <PageIntro title="Privacy Policy">
-        This site has no accounts, forms, analytics, ads or newsletter, and it
-        doesn’t set cookies.
+        This site has no accounts, analytics, ads or newsletter, and it doesn’t set
+        cookies. Its calculator and message builder keep what you type in your browser.
       </PageIntro>
 
       {/*
@@ -34,8 +35,8 @@ export default function PrivacyPage() {
           give or refuse consent. Ad networks often require specific wording.
         - Newsletter: name the service, what you collect (such as the email
           address), why, and how to unsubscribe.
-        - A form or embedded content (video, maps, social posts): say what is sent
-          and to whom.
+        - A form that sends data, or embedded content (video, maps, social posts): say
+          what is sent and to whom.
 
         Some of these need consent before they load. Check the rules that apply to
         your visitors.
@@ -73,6 +74,22 @@ export default function PrivacyPage() {
           They are added to the page address so you can share or return to a search.
           That means they can appear in your browser history, and reaching the page
           again through that address sends them to Cloudflare, which hosts the site.
+        </p>
+      </Band>
+
+      {/* UPDATE: change this if either tool starts saving or sending what people type. */}
+      <Band id="tools" title="Calculator and message builder">
+        <p>
+          What you type in the{" "}
+          <Link href={calculatorPath}>chatbot cost calculator</Link> and the message
+          builder on the Hire me page stays in the page. The site doesn’t save it or send
+          it anywhere, and it’s gone when you close or reload the page.
+        </p>
+        <p>
+          The message builder passes your message on only when you choose to: “Copy
+          message” puts it on your clipboard, and “Open in email”
+          {whatsappHref && " or “Open in WhatsApp”"} hands it to that app. You decide
+          whether to send it.
         </p>
       </Band>
 
@@ -117,6 +134,11 @@ export default function PrivacyPage() {
       </Band>
 
       <Band id="links" title="Links to other sites">
+        <p>
+          The LinkedIn and WhatsApp buttons on guides are ordinary links. Nothing is sent
+          to those companies until you open one. It then passes them the guide’s address
+          and, for WhatsApp, its title.
+        </p>
         <p>
           This site links to other websites. Those sites have their own privacy
           policies.

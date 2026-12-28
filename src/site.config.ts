@@ -1,3 +1,4 @@
+import { calculatorPath } from "./lib/chatbot-cost";
 import { topics } from "./lib/topics";
 
 /**
@@ -59,6 +60,7 @@ export const siteConfig = {
   nav: [
     { label: "All guides", href: "/guides/" },
     { label: "Projects", href: "/projects/" },
+    { label: "Calculator", href: calculatorPath },
     { label: "About", href: "/about/" },
     { label: "Search", href: "/search/" },
   ],
@@ -71,6 +73,7 @@ export const siteConfig = {
 
   footerNav: [
     { label: "Projects", href: "/projects/" },
+    { label: "Chatbot cost calculator", href: calculatorPath },
     { label: "About", href: "/about/" },
     { label: "Contact", href: "/contact/" },
     { label: "Privacy Policy", href: "/privacy/" },

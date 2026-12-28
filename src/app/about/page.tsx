@@ -22,7 +22,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={personData()} />
-      <PageIntro title={`I’m ${author.name}`} media={<AuthorPhoto priority />}>
+      <PageIntro title={`I’m ${author.name}`} media={<AuthorPhoto size="large" />}>
         I’m a freelance full stack web developer and AI engineer based in{" "}
         {author.location}, {author.country}.
       </PageIntro>

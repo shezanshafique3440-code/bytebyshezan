@@ -6,6 +6,10 @@ updated: "2026-12-28"
 topic: "Build guides"
 featured: false
 draft: false
+inShort:
+  - "Anything your front-end code can read, a visitor can read too, including a key."
+  - "Keep the key on your server and let a route handler call the provider."
+  - "Protect the route as well, with a spending limit and request limits."
 ---
 
 Anything your front-end code can read, a visitor can read too. If you call an AI provider straight from the browser, your key is visible in the network tab. Someone can copy it and spend your credit.

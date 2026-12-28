@@ -6,6 +6,10 @@ updated: "2026-12-28"
 topic: "AI for business"
 featured: true
 draft: false
+inShort:
+  - "Start with a small job that comes up often, not the biggest problem in your business."
+  - "Choose work that is mostly words, quick to check and easy to undo."
+  - "Test it on work you have already finished, then decide after two weeks."
 ---
 
 The easiest way to waste a week on AI is to start with the biggest problem in your business. Start with a small one that comes up often. You will learn what the tool does well, and a mistake will be cheap to fix.

@@ -16,6 +16,10 @@ export type Guide = {
   topic: Topic;
   featured: boolean;
   draft: boolean;
+  /** Three points for the "In short" box. */
+  inShort?: string[];
+  /** Links the guide to the chatbot cost calculator. */
+  calculator: boolean;
   minutes: number;
   html: string;
   headings: Heading[];
@@ -67,10 +71,24 @@ function readFrontmatter(data: Record<string, unknown>, problems: string[]) {
     featured: read("featured", isBoolean, "must be true or false, without quotes"),
     draft: read("draft", isBoolean, "must be true or false, without quotes"),
   };
+
+  const { inShort, calculator } = data;
+  const isThreePoints = Array.isArray(inShort) && inShort.length === 3 && inShort.every(isText);
+  if (inShort !== undefined && !isThreePoints) {
+    problems.push('"inShort" is optional, but must be a list of exactly 3 points in quotes');
+  }
+  if (calculator !== undefined && !isBoolean(calculator)) {
+    problems.push('"calculator" is optional, but must be true or false, without quotes');
+  }
+
   if (isDate(fields.date) && isDate(fields.updated) && fields.updated < fields.date) {
     problems.push('"updated" is earlier than "date"');
   }
-  return fields;
+  return {
+    ...fields,
+    inShort: isThreePoints ? (inShort as string[]) : undefined,
+    calculator: calculator === true,
+  };
 }
 
 /** Guides that may be shown, newest first. Drafts are included only in development. */
@@ -120,6 +138,12 @@ export const getGuides = cache(async (): Promise<Guide[]> => {
     (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
   );
 });
+
+/** The guides published just before and after this one. */
+export function getNeighbours(guide: Guide, guides: Guide[]) {
+  const index = guides.findIndex(({ slug }) => slug === guide.slug);
+  return { previous: guides.at(index + 1), next: index > 0 ? guides[index - 1] : undefined };
+}
 
 /** Guides on the same topic first, then the newest from other topics. */
 export function getRelated(guide: Guide, guides: Guide[], limit = 3): Guide[] {
