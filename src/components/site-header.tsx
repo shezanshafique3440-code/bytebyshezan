@@ -1,0 +1,55 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { siteConfig } from "@/site.config";
+import { ThemeToggle } from "./theme-toggle";
+import { Wordmark } from "./wordmark";
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  return (
+    <header className="site-header">
+      <div className="wrap site-header-bar">
+        <Link href="/" className="wordmark" onClick={() => setOpen(false)}>
+          <Wordmark />
+        </Link>
+        <nav id="site-nav" aria-label="Main" className="site-nav" data-open={open}>
+          <ul>
+            {siteConfig.nav.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href} onClick={() => setOpen(false)}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ThemeToggle />
+        <button
+          ref={menuButton}
+          type="button"
+          className="menu-button"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </div>
+    </header>
+  );
+}
