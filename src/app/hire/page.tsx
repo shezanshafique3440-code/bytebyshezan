@@ -28,7 +28,17 @@ export default function HirePage() {
   const mail = mailHref("Project enquiry");
   return (
     <>
-      <PageIntro title="Hire me to build it">
+      <PageIntro
+        title="Hire me to build it"
+        actions={
+          <>
+            <a className="button" href="#first-message">
+              Write your first message
+            </a>
+            <Link href="/projects/">See projects</Link>
+          </>
+        }
+      >
         I build AI chatbots, automations and full stack web apps. I work remotely
         from {author.location}, {author.country}, as {author.brand}.
       </PageIntro>

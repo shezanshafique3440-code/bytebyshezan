@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await findProject(params);
-  const { problem, built, decisions, limits, guide } = project.caseStudy;
+  const { about, problem, built, decisions, limits, guide } = project.caseStudy;
   // The guide may be a draft, which has no page in production.
   const guideIsPublished = (await getGuides()).some(({ slug }) => slug === guide?.slug);
 
@@ -46,11 +46,21 @@ export default async function ProjectPage({ params }: Props) {
       />
       <PageIntro title={project.name}>{project.description}</PageIntro>
 
-      <Band id="problem" title="The problem">
-        {problem.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
-      </Band>
+      {about && (
+        <Band id="about" title="About the project">
+          {about.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </Band>
+      )}
+
+      {problem && (
+        <Band id="problem" title="The problem">
+          {problem.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </Band>
+      )}
 
       <Band id="built" title="What I built">
         <ul>
@@ -66,20 +76,22 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </Band>
 
-      <Band id="decisions" title="Main technical decisions">
-        {decisions.map(({ title, detail }) => (
-          <div key={title}>
-            <h3>{title}</h3>
-            <p>{detail}</p>
-          </div>
-        ))}
-      </Band>
+      {decisions && (
+        <Band id="decisions" title="Main technical decisions">
+          {decisions.map(({ title, detail }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </div>
+          ))}
+        </Band>
+      )}
 
       <Band id="tools" title="Tools">
         <p>{project.tools}.</p>
       </Band>
 
-      <Band id="limits" title="What it can’t do">
+      <Band id="limits" title="Limits">
         <ul>
           {limits.map((text) => (
             <li key={text}>{text}</li>

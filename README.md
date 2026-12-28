@@ -120,7 +120,7 @@ Neither tool stores or sends anything, and the Privacy Policy says so. Update th
 
 ### Projects
 
-`src/lib/projects.ts` lists every project. A project gets its own page, link and sitemap entry once its `caseStudy` is filled in. Set `selected: true` on the two projects to show on the homepage and the Hire me page. Don't name a client who hasn't agreed to it.
+`src/lib/projects.ts` lists every project. A project gets its own page, link and sitemap entry once its `caseStudy` is filled in. Leave out `about`, `problem` or `decisions` when there is nothing true to say, and the page skips that section. Set `selected: true` on the two projects to show on the homepage and the Hire me page. Don't name a client who hasn't agreed to it.
 
 The header menu is kept short on purpose. Topic links are in the footer and on the All guides page.
 

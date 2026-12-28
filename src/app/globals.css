@@ -452,6 +452,7 @@ mark, .highlight {
 .page-intro { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); }
 .page-intro h1 { max-width: 50rem; font-size: clamp(2.25rem, 5.5vw, 3.75rem); letter-spacing: -0.03em; }
 .page-intro .article-lead { margin-bottom: 0; }
+.page-intro .actions { gap: 0.75rem 1.5rem; margin-top: 1.75rem; font: 700 1.125rem/1.4 var(--sans); }
 
 .author-photo { display: block; width: 100%; max-width: 17.5rem; height: auto; }
 .page-intro .author-photo { margin-top: 2rem; }

@@ -1,7 +1,9 @@
+/** Leave out any section there are no facts for, and the page skips it. */
 export type CaseStudy = {
-  problem: string[];
+  about?: string[];
+  problem?: string[];
   built: string[];
-  decisions: { title: string; detail: string }[];
+  decisions?: { title: string; detail: string }[];
   limits: string[];
   /** A guide on this site that explains the approach. */
   guide?: { title: string; slug: string };
@@ -76,24 +78,72 @@ export const projects: Project[] = [
   {
     slug: "ai-speed-radar-agent",
     name: "AI Speed Radar Agent",
-    description: "A computer vision system for traffic and speed analysis.",
-    tools: "FastAPI, YOLOv11, ByteTrack and Next.js",
+    description:
+      "A computer vision system that analyses traffic video and estimates vehicle speed.",
+    tools: "YOLOv11, ByteTrack, EasyOCR, FastAPI and Next.js",
     selected: true,
+    caseStudy: {
+      about: ["This was a freelance client project."],
+      built: [
+        "Vehicle detection with YOLOv11",
+        "Tracking that follows each vehicle between frames, with ByteTrack",
+        "Text reading with EasyOCR",
+        "An API built with FastAPI",
+        "A dashboard built with Next.js",
+      ],
+      limits: [
+        "Speed estimates depend on the camera’s position and how well it is calibrated.",
+      ],
+    },
   },
   {
     slug: "mediscribe",
     name: "MediScribe",
     description:
-      "Turns doctors’ notes into structured chart sections and suggests billing codes for review.",
+      "A prototype that turns doctors’ notes into structured chart sections and suggests billing codes for review.",
     tools: "React and the Claude API",
     selected: false,
+    caseStudy: {
+      about: ["MediScribe is a prototype. It draws on my background in medical billing content."],
+      built: [
+        "A step that turns a doctor’s notes into structured chart sections",
+        "Suggested ICD-10 and CPT codes",
+      ],
+      limits: [
+        "Suggestions can be wrong and need review by a qualified person.",
+        "It is not for diagnosis.",
+      ],
+    },
   },
   {
     slug: "engineer-cafe",
     name: "Engineer Cafe",
-    description: "A website with WhatsApp ordering and table reservations.",
+    description:
+      "A client website for a chai and paratha cafe, with WhatsApp ordering and table reservations.",
     tools: "Next.js and TypeScript",
     selected: false,
+    caseStudy: {
+      about: ["Engineer Cafe is a chai and paratha cafe near a university in Islamabad."],
+      built: [
+        "A cart that customers add items to",
+        "A ready-made WhatsApp message with the items and the total",
+        "A reservation form that also prepares a WhatsApp message",
+      ],
+      decisions: [
+        {
+          title: "Rebuild it in Next.js and TypeScript",
+          detail: "The site started as one HTML file. I rebuilt it in Next.js and TypeScript.",
+        },
+        {
+          title: "Keep the menu and contact details separate",
+          detail: "They are in their own files, which makes them easier to update.",
+        },
+      ],
+      limits: [
+        "Staff confirm orders on WhatsApp.",
+        "There is no online payment.",
+      ],
+    },
   },
 ];
 

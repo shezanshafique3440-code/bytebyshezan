@@ -5,7 +5,7 @@ import { siteConfig } from "@/site.config";
 
 export const metadata = pageMetadata(
   "Projects",
-  `AI and full stack web projects built by ${siteConfig.author.name}, with the problem, the decisions and the limits.`,
+  `AI and full stack web projects built by ${siteConfig.author.name}, with what each one does, the tools and the limits.`,
   "/projects/",
 );
 
@@ -14,8 +14,8 @@ export default function ProjectsPage() {
     <div className="wrap article">
       <h1>Projects</h1>
       <p className="article-lead">
-        AI tools and web apps I’ve built. A linked title opens a case study with the
-        problem, the main decisions and what the project can’t do.
+        AI tools and web apps I’ve built. Each case study covers what I built, the tools
+        and the limits.
       </p>
       <div className="listing">
         <ProjectList projects={projects} headingLevel="h2" />
