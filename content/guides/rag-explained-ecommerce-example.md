@@ -124,6 +124,8 @@ RAG is a good fit if you have a lot of written information, customers ask about 
 
 You may not need it if you have ten common questions. A well-written FAQ page is cheaper, faster and easier to keep correct.
 
+To compare the costs, read [How much does an AI chatbot cost for a small business?](/guides/ai-chatbot-cost-small-business/)
+
 ## Try it on paper first
 
 You can test the idea before writing any code:

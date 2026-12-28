@@ -143,7 +143,9 @@ class GuideRenderer extends Renderer {
   }
 
   table(token: Tokens.Table) {
-    return `<div class="table-scroll" role="region" aria-label="Table" tabindex="0">${super.table(token)}</div>`;
+    // Named by its columns, so screen readers can tell one table from another.
+    const columns = token.header.map((cell) => tidy(toText(cell.tokens))).join(", ");
+    return `<div class="table-scroll" role="region" aria-label="Table: ${escapeHtml(columns)}" tabindex="0">${super.table(token)}</div>`;
   }
 }
 
