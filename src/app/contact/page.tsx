@@ -4,11 +4,11 @@ import { PageIntro } from "@/components/page-intro";
 import { pageMetadata } from "@/lib/metadata";
 import { hireHref, siteConfig, socialLinks, whatsappHref } from "@/site.config";
 
-const { author, email, whatsapp } = siteConfig;
+const { author, email, name, whatsapp } = siteConfig;
 
 export const metadata = pageMetadata(
   "Contact",
-  `How to contact ${author.name}.`,
+  `Contact ${author.name} about a ${name} guide, a mistake you’ve found or a project you have in mind.`,
   "/contact/",
 );
 

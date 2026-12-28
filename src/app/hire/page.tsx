@@ -8,7 +8,7 @@ const { author } = siteConfig;
 
 export const metadata = pageMetadata(
   "Hire me",
-  `Hire ${author.name} for AI chatbots, AI automation and full stack web apps.`,
+  `Hire ${author.name} for AI chatbots, AI automation and full stack web apps. See what you receive and how a project works.`,
   "/hire/",
 );
 

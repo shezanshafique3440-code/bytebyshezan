@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page doesn’t exist. Go to the homepage, all guides or search.",
+};
 
 export default function NotFound() {
   return (

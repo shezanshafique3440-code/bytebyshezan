@@ -10,7 +10,11 @@ export const siteConfig = {
   description:
     "Practical AI guides for small business owners and beginner developers, by Shezan Shafique.",
 
-  /** Full live address with https:// and no trailing slash. Used for canonical and social URLs. */
+  /**
+   * Full live address, such as "https://" followed by your domain, with no path.
+   * While blank, the build leaves out everything that needs a full address:
+   * canonical links, share images, sitemap.xml, feed.xml and some structured data.
+   */
   url: "",
 
   /** Public contact address. Shown in the footer, the About section and "Hire me". */
@@ -24,10 +28,16 @@ export const siteConfig = {
 
   author: {
     name: "Shezan Shafique",
-    role: "Freelance full stack developer and AI engineer",
+    role: "Freelance full stack web developer and AI engineer",
     location: "Islamabad",
     country: "Pakistan",
     brand: "DevCraft by Shezan",
+    study: {
+      subject: "Artificial Intelligence",
+      university: "Shifa Tameer-e-Millat University",
+      city: "Islamabad",
+      started: "March 2024",
+    },
   },
 
   /** Full profile URLs. */
@@ -51,6 +61,21 @@ export const siteConfig = {
     { label: "Affiliate Disclosure", href: "/affiliate-disclosure/" },
   ],
 };
+
+function getSiteUrl(): string {
+  const { url } = siteConfig;
+  if (!url) return "";
+  const parsed = URL.canParse(url) ? new URL(url) : null;
+  if (parsed?.protocol !== "https:" || parsed.origin !== url.replace(/\/$/, "")) {
+    throw new Error(
+      `src/site.config.ts: "url" is "${url}", but must be only https:// and your domain, in lowercase, with no path`,
+    );
+  }
+  return parsed.origin;
+}
+
+/** The live address without a trailing slash, or "" while it isn't set. */
+export const siteUrl = getSiteUrl();
 
 export const socialLinks = Object.entries(siteConfig.social)
   .filter(([, href]) => href !== "")
@@ -77,3 +102,6 @@ function getWhatsappHref(): string {
 }
 
 export const whatsappHref = getWhatsappHref();
+
+/** The first word of a CamelCase name, which the logo highlights. */
+export const firstWord = (name: string) => name.match(/^[A-Z][a-z]+/)?.[0] ?? "";

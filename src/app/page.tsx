@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideList } from "@/components/guide-list";
+import { JsonLd } from "@/components/json-ld";
 import { NoGuides } from "@/components/no-guides";
 import { getGuides } from "@/lib/guides";
+import { pageMetadata } from "@/lib/metadata";
+import { websiteData } from "@/lib/structured-data";
 import { topics } from "@/lib/topics";
 import { hireHref, siteConfig } from "@/site.config";
 
-export const metadata: Metadata = {
-  alternates: siteConfig.url ? { canonical: "/" } : undefined,
-};
+export const metadata = pageMetadata("", siteConfig.description, "/");
 
 /** Each topic lists this many guides, featured ones first. */
 const guidesPerTopic = 3;
@@ -19,6 +19,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={websiteData()} />
       <section className="wrap hero">
         <div>
           <h1>

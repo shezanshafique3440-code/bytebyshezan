@@ -20,6 +20,18 @@ function Highlighted({ text, words }: { text: string; words: string[] }) {
     .map((part, index) => (index % 2 === 1 ? <mark key={index}>{part}</mark> : part));
 }
 
+/** Holds the form's space while it loads, so the footer doesn't jump. */
+export function SearchPlaceholder() {
+  return (
+    <div className="search" style={{ visibility: "hidden" }} aria-hidden="true">
+      <label>Words to look for</label>
+      <input disabled />
+      <p role="status" className="meta" />
+      <ul className="guide-list" />
+    </div>
+  );
+}
+
 export function Search() {
   const params = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");

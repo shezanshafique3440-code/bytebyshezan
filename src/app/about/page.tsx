@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
 import { pageMetadata } from "@/lib/metadata";
+import { personData } from "@/lib/structured-data";
 import { topics } from "@/lib/topics";
 import { hireHref, siteConfig, socialLinks } from "@/site.config";
 
@@ -9,7 +11,7 @@ const { author, name } = siteConfig;
 
 export const metadata = pageMetadata(
   "About",
-  `${author.name} is a freelance full stack web developer and AI engineer in ${author.location}, ${author.country}.`,
+  `${author.name} is a freelance full stack web developer and AI engineer in ${author.location}, ${author.country}. Read about the projects and the blog.`,
   "/about/",
 );
 
@@ -35,6 +37,7 @@ const projects = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={personData()} />
       <PageIntro title={`I’m ${author.name}`}>
         I’m a freelance full stack web developer and AI engineer based in{" "}
         {author.location}, {author.country}.
@@ -45,7 +48,11 @@ export default function AboutPage() {
           I work remotely with clients worldwide under the brand {author.brand}.
           I build web apps, and I add AI to them where it does a useful job.
         </p>
-        <p>I started a degree in Artificial Intelligence in March 2024.</p>
+        <p>
+          I’m currently studying {author.study.subject} at{" "}
+          {author.study.university}, {author.study.city}. I started in{" "}
+          {author.study.started}.
+        </p>
         {hireHref && (
           <p>
             <Link href={hireHref}>See how I can help with your project</Link>

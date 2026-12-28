@@ -14,7 +14,14 @@ Practical AI guides for small business owners and beginner developers. Built wit
 
 ## Before you publish
 
-Fill in `url`, `whatsapp` and `social` in `src/site.config.ts`. Empty values are hidden on the site, and canonical URLs are left out until `url` is set. Write the WhatsApp number with its country code, such as `"+92 300 0000000"`.
+Set `url` in `src/site.config.ts` to your live address: `https://` and your domain, with no path. It is the only place the domain is written. While it is blank, the build still works but prints a warning and leaves out:
+
+- canonical links and `og:url`
+- share images
+- `sitemap.xml` and `feed.xml`
+- WebSite and breadcrumb structured data
+
+Also fill in `whatsapp` and `social` if you want them shown. Empty values are hidden. Write the WhatsApp number with its country code, such as `"+92 300 0000000"`.
 
 Every "Hire me" link opens the page set in `hirePage`.
 
@@ -32,6 +39,17 @@ Every "Hire me" link opens the page set in `hirePage`.
 Update the Privacy Policy before you add analytics, ads, a newsletter, a form or embedded content, and name your host there once you choose one. `UPDATE:` comments in the file mark what to change.
 
 Update the Affiliate Disclosure before you publish the first affiliate link. Put "(affiliate link)" beside every such link, as that page promises.
+
+## Search engines and sharing
+
+- **Page tags:** `pageMetadata()` in `src/lib/metadata.ts` writes the title, description, canonical, Open Graph and Twitter tags. Use it for every new page, with a title and description no other page has.
+- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), and BlogPosting and BreadcrumbList (guides) from the site config and frontmatter.
+- **Share image:** drawn at build time by `src/app/share-image.png/route.site.tsx`.
+- **Sitemap and RSS:** guides are added automatically and drafts are left out. Add any other new page to the list in `src/app/sitemap.xml/route.site.ts`.
+- **Search page:** marked `noindex`, which covers every `/search/?q=` address. Don't block it in `robots.txt`, or search engines won't see the `noindex`.
+- **Icons:** `src/app/icon.svg` is the source. If you change it, export new versions of `favicon.ico` and `apple-icon.png` in `src/app/`, and `icon-192.png` and `icon-512.png` in `public/`.
+
+Files ending in `.site.ts` or `.site.tsx` are built only when `url` is set. `next.config.ts` controls this.
 
 ## Add a guide
 

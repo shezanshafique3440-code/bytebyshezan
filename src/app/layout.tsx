@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Literata } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { siteConfig } from "@/site.config";
+import { homeTitle } from "@/lib/metadata";
+import { siteConfig, siteUrl } from "@/site.config";
 import "./globals.css";
 
 const sans = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
@@ -13,14 +14,13 @@ const serif = Literata({
 });
 
 export const metadata: Metadata = {
-  metadataBase: siteConfig.url ? new URL(siteConfig.url) : undefined,
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
-    default: `${siteConfig.name}: ${siteConfig.tagline}`,
+    default: homeTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   authors: [{ name: siteConfig.author.name }],
-  openGraph: { siteName: siteConfig.name, type: "website" },
 };
 
 export const viewport: Viewport = {

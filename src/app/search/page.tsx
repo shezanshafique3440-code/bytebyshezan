@@ -1,13 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Search } from "@/components/search";
+import { Search, SearchPlaceholder } from "@/components/search";
+import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/site.config";
 
-export const metadata: Metadata = {
-  title: "Search",
-  description: `Search every guide on ${siteConfig.name}.`,
-  alternates: siteConfig.url ? { canonical: "/search/" } : undefined,
+export const metadata = {
+  ...pageMetadata(
+    "Search",
+    `Search every guide on ${siteConfig.name} and jump to the matching section.`,
+    "/search/",
+  ),
+  // Every ?q= address serves this same page, so this keeps them all out of search
+  // engines. Don't also block it in robots.txt: a blocked page's noindex is never read.
+  robots: { index: false, follow: true },
 };
 
 export default function SearchPage() {
@@ -19,7 +24,7 @@ export default function SearchPage() {
           Search needs JavaScript. You can still <Link href="/guides/">browse all guides</Link>.
         </p>
       </noscript>
-      <Suspense>
+      <Suspense fallback={<SearchPlaceholder />}>
         <Search />
       </Suspense>
     </div>

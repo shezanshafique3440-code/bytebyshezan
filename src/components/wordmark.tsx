@@ -1,8 +1,8 @@
-import { siteConfig } from "@/site.config";
+import { firstWord, siteConfig } from "@/site.config";
 
 /** Highlights the first word of a CamelCase site name. */
 export function Wordmark() {
-  const [first] = siteConfig.name.match(/^[A-Z][a-z]+/) ?? [""];
+  const first = firstWord(siteConfig.name);
   return (
     <>
       {first && <span className="highlight">{first}</span>}

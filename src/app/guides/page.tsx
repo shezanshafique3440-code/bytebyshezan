@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideList } from "@/components/guide-list";
 import { NoGuides } from "@/components/no-guides";
 import { getGuides } from "@/lib/guides";
+import { pageMetadata } from "@/lib/metadata";
 import { topics } from "@/lib/topics";
 import { siteConfig } from "@/site.config";
 
-export const metadata: Metadata = {
-  title: "All guides",
-  description: `Every guide on ${siteConfig.name}, newest first.`,
-  alternates: siteConfig.url ? { canonical: "/guides/" } : undefined,
-};
+export const metadata = pageMetadata(
+  "All guides",
+  `Every practical AI guide on ${siteConfig.name}, newest first, for small business owners and beginner developers.`,
+  "/guides/",
+);
 
 export default async function GuidesPage() {
   const guides = await getGuides();

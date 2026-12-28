@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyCode } from "@/components/copy-code";
 import { GuideList } from "@/components/guide-list";
+import { JsonLd } from "@/components/json-ld";
 import { formatDate, getGuides, getRelated } from "@/lib/guides";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbData, guideData } from "@/lib/structured-data";
 import { hireHref, siteConfig } from "@/site.config";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,20 +29,13 @@ async function findGuide(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = await findGuide(params);
-  return {
-    title: guide.title,
-    description: guide.description,
-    alternates: siteConfig.url
-      ? { canonical: `/guides/${guide.slug}/` }
-      : undefined,
-    openGraph: {
-      siteName: siteConfig.name,
-      type: "article",
-      publishedTime: guide.date,
-      modifiedTime: guide.updated,
-      authors: [siteConfig.author.name],
-    },
-  };
+  return pageMetadata(guide.title, guide.description, `/guides/${guide.slug}/`, {
+    type: "article",
+    publishedTime: guide.date,
+    modifiedTime: guide.updated,
+    authors: [siteConfig.author.name],
+    section: guide.topic.name,
+  });
 }
 
 export default async function GuidePage({ params }: Props) {
@@ -49,6 +45,8 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={guideData(guide)} />
+      <JsonLd data={breadcrumbData(guide)} />
       <article className="wrap article">
         <header>
           <p className="article-topic">

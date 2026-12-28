@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hireHref, siteConfig, socialLinks, whatsappHref } from "@/site.config";
+import { hireHref, siteConfig, siteUrl, socialLinks, whatsappHref } from "@/site.config";
 import { Wordmark } from "./wordmark";
 
 export function SiteFooter() {
@@ -38,6 +38,11 @@ export function SiteFooter() {
                 <Link href={href}>{label}</Link>
               </li>
             ))}
+            {siteUrl && (
+              <li>
+                <a href="/feed.xml">RSS feed</a>
+              </li>
+            )}
           </ul>
         </nav>
         {hasContact && (

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { GuideList } from "@/components/guide-list";
 import { NoGuides } from "@/components/no-guides";
 import { getGuides } from "@/lib/guides";
+import { pageMetadata } from "@/lib/metadata";
 import { topics } from "@/lib/topics";
 import { siteConfig } from "@/site.config";
 
@@ -22,11 +23,11 @@ async function findTopic(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const topic = await findTopic(params);
-  return {
-    title: topic.name,
-    description: topic.intro,
-    alternates: siteConfig.url ? { canonical: `/topics/${topic.slug}/` } : undefined,
-  };
+  return pageMetadata(
+    topic.name,
+    `${topic.name} on ${siteConfig.name}. ${topic.intro}`,
+    `/topics/${topic.slug}/`,
+  );
 }
 
 export default async function TopicPage({ params }: Props) {

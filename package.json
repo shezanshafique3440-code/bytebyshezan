@@ -21,6 +21,7 @@
     "shiki": "^4.8.2"
   },
   "devDependencies": {
+    "@fontsource/familjen-grotesk": "^5.3.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
