@@ -1,6 +1,7 @@
 import Link from "@/components/link";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
+import { SelectedProjects } from "@/components/selected-projects";
 import { pageMetadata } from "@/lib/metadata";
 import { mailHref, siteConfig, whatsappHref } from "@/site.config";
 
@@ -80,6 +81,8 @@ export default function HirePage() {
           </ul>
         </Band>
       ))}
+
+      <SelectedProjects />
 
       <Band id="process" title="How it works">
         <ol>

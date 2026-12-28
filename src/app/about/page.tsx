@@ -3,7 +3,9 @@ import { JsonLd } from "@/components/json-ld";
 import { AuthorPhoto } from "@/components/author-photo";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
+import { ProjectList } from "@/components/project-list";
 import { pageMetadata } from "@/lib/metadata";
+import { projects } from "@/lib/projects";
 import { personData } from "@/lib/structured-data";
 import { topics } from "@/lib/topics";
 import { hireHref, siteConfig, socialLinks } from "@/site.config";
@@ -15,25 +17,6 @@ export const metadata = pageMetadata(
   `${author.name} is a freelance full stack web developer and AI engineer in ${author.location}, ${author.country}. Read about the projects and the blog.`,
   "/about/",
 );
-
-const projects = [
-  {
-    name: "AI Speed Radar Agent",
-    description: "A computer vision system for traffic and speed analysis.",
-    builtWith: "FastAPI, YOLOv11, ByteTrack and Next.js",
-  },
-  {
-    name: "MediScribe",
-    description:
-      "Turns doctors’ notes into structured chart sections and suggests billing codes for review.",
-    builtWith: "React and the Claude API",
-  },
-  {
-    name: "Engineer Cafe",
-    description: "A website with WhatsApp ordering and table reservations.",
-    builtWith: "Next.js and TypeScript",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -62,13 +45,10 @@ export default function AboutPage() {
       </Band>
 
       <Band id="projects" title="Projects">
-        {projects.map((project) => (
-          <div key={project.name}>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <p className="meta">Built with {project.builtWith}</p>
-          </div>
-        ))}
+        <ProjectList projects={projects} />
+        <p>
+          <Link href="/projects/">See the Projects page</Link>
+        </p>
       </Band>
 
       <Band id="blog" title={`About ${name}`}>

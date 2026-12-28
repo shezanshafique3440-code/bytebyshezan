@@ -55,14 +55,23 @@ export const siteConfig = {
     YouTube: "",
   },
 
+  /** Header menu. Keep it short: the footer and the All guides page list the topics. */
   nav: [
     { label: "All guides", href: "/guides/" },
-    ...topics.map(({ name, slug }) => ({ label: name, href: `/topics/${slug}/` })),
+    { label: "Projects", href: "/projects/" },
     { label: "About", href: "/about/" },
     { label: "Search", href: "/search/" },
   ],
 
+  footerGuides: [
+    { label: "All guides", href: "/guides/" },
+    ...topics.map(({ name, slug }) => ({ label: name, href: `/topics/${slug}/` })),
+    { label: "Search", href: "/search/" },
+  ],
+
   footerNav: [
+    { label: "Projects", href: "/projects/" },
+    { label: "About", href: "/about/" },
     { label: "Contact", href: "/contact/" },
     { label: "Privacy Policy", href: "/privacy/" },
     { label: "Affiliate Disclosure", href: "/affiliate-disclosure/" },

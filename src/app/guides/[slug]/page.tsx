@@ -46,7 +46,13 @@ export default async function GuidePage({ params }: Props) {
   return (
     <>
       <JsonLd data={guideData(guide)} />
-      <JsonLd data={breadcrumbData(guide)} />
+      <JsonLd
+        data={breadcrumbData([
+          { name: "Home", path: "/" },
+          { name: guide.topic.name, path: `/topics/${guide.topic.slug}/` },
+          { name: guide.title, path: `/guides/${guide.slug}/` },
+        ])}
+      />
       <article className="wrap article">
         <header>
           <p className="article-topic">

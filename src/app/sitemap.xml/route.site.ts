@@ -1,6 +1,7 @@
 // The ".site" in this filename means it is built only when the site's url is set.
 // See pageExtensions in next.config.ts.
 import { getGuides } from "@/lib/guides";
+import { caseStudies } from "@/lib/projects";
 import { topics } from "@/lib/topics";
 import { escapeXml, xmlResponse } from "@/lib/xml";
 import { siteConfig, siteUrl } from "@/site.config";
@@ -18,7 +19,7 @@ export async function GET() {
       .filter((topic) => guides.some((guide) => guide.topic === topic))
       .map(({ slug }) => ({ path: `/topics/${slug}/` })),
     ...guides.map(({ slug, updated }) => ({ path: `/guides/${slug}/`, updated })),
-    { path: "/about/" },
+    ...caseStudies.map(({ slug }) => ({ path: `/projects/${slug}/` })),
     ...(siteConfig.hirePage ? [{ path: siteConfig.hirePage }] : []),
     ...siteConfig.footerNav.map(({ href }) => ({ path: href })),
   ];

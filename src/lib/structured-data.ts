@@ -2,6 +2,7 @@ import { siteConfig, siteUrl, socialLinks } from "@/site.config";
 import { authorPhoto } from "@/lib/author-photo";
 import type { Guide } from "./guides";
 import { shareImage } from "./metadata";
+import type { Project } from "./projects";
 
 const context = "https://schema.org";
 const { author } = siteConfig;
@@ -64,14 +65,21 @@ export function guideData(guide: Guide) {
   };
 }
 
+export function projectData({ name, description, slug }: Project) {
+  return {
+    "@context": context,
+    "@type": "CreativeWork",
+    name,
+    description,
+    inLanguage: "en",
+    creator: authorReference,
+    ...(siteUrl && { url: `${siteUrl}/projects/${slug}/` }),
+  };
+}
+
 /** Breadcrumbs are a list of addresses, so they also need the site's. */
-export function breadcrumbData(guide: Guide) {
+export function breadcrumbData(trail: { name: string; path: string }[]) {
   if (!siteUrl) return null;
-  const trail = [
-    { name: "Home", path: "/" },
-    { name: guide.topic.name, path: `/topics/${guide.topic.slug}/` },
-    { name: guide.title, path: `/guides/${guide.slug}/` },
-  ];
   return {
     "@context": context,
     "@type": "BreadcrumbList",

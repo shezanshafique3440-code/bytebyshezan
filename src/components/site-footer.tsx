@@ -3,7 +3,7 @@ import { hireHref, siteConfig, siteUrl, socialLinks, whatsappHref } from "@/site
 import { Wordmark } from "./wordmark";
 
 export function SiteFooter() {
-  const { author, email, footerNav, name, nav, tagline } = siteConfig;
+  const { author, email, footerGuides, footerNav, name, tagline } = siteConfig;
   const hasContact = email !== "" || whatsappHref !== "" || socialLinks.length > 0;
 
   return (
@@ -15,17 +15,17 @@ export function SiteFooter() {
           </Link>
           <p>{tagline}.</p>
         </div>
-        <nav aria-label="Guides and pages">
+        <nav aria-label="Guides">
           <h2>Read</h2>
           <ul>
-            {nav.map(({ label, href }) => (
+            {footerGuides.map(({ label, href }) => (
               <li key={href}>
                 <Link href={href}>{label}</Link>
               </li>
             ))}
           </ul>
         </nav>
-        <nav aria-label="Contact and policies">
+        <nav aria-label="Site pages">
           <h2>Site</h2>
           <ul>
             {hireHref && (

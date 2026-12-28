@@ -143,7 +143,7 @@ mark, .highlight {
 .wordmark .highlight { padding-right: 0.05em; }
 .site-header .wordmark { margin-right: auto; }
 
-.site-nav ul { display: flex; gap: 1.5rem; }
+.site-nav ul { display: flex; gap: 1.75rem; }
 .site-nav-hire { display: none; }
 .site-nav a {
   display: block;
@@ -176,7 +176,7 @@ mark, .highlight {
 }
 .menu-button:hover { border-color: var(--link); }
 
-@media (max-width: 61.99rem) {
+@media (max-width: 47.99rem) {
   .menu-button { display: block; }
   .site-nav {
     display: none;

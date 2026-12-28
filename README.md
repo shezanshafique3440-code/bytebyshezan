@@ -96,12 +96,19 @@ Push, then open an old guide link and check that it lands on the same guide at t
 
 | Page | File |
 | --- | --- |
-| About, including projects | `src/app/about/page.tsx` |
+| Projects and case studies | `src/lib/projects.ts` |
+| About | `src/app/about/page.tsx` |
 | Hire me | `src/app/hire/page.tsx` |
 | Contact | `src/app/contact/page.tsx` |
 | Privacy Policy | `src/app/privacy/page.tsx` |
 | Affiliate Disclosure | `src/app/affiliate-disclosure/page.tsx` |
 | 404 | `src/app/not-found.tsx` |
+
+### Projects
+
+`src/lib/projects.ts` lists every project. A project gets its own page, link and sitemap entry once its `caseStudy` is filled in. Set `selected: true` on the two projects to show on the homepage and the Hire me page. Don't name a client who hasn't agreed to it.
+
+The header menu is kept short on purpose. Topic links are in the footer and on the All guides page.
 
 Update the Privacy Policy before you add analytics, ads, a newsletter, a form or embedded content, or if you move off Cloudflare. `UPDATE:` comments in the file mark what to change.
 
@@ -110,7 +117,7 @@ Update the Affiliate Disclosure before you publish the first affiliate link. Put
 ## Search engines and sharing
 
 - **Page tags:** `pageMetadata()` in `src/lib/metadata.ts` writes the title, description, canonical, Open Graph and Twitter tags. Use it for every new page, with a title and description no other page has.
-- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), and BlogPosting and BreadcrumbList (guides) from the site config and frontmatter.
+- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), BlogPosting (guides), CreativeWork (case studies) and BreadcrumbList (guides and case studies) from the site config and frontmatter.
 - **Share image:** drawn at build time by `src/app/share-image.png/route.site.tsx`.
 - **Sitemap and RSS:** guides are added automatically and drafts are left out. Add any other new page to the list in `src/app/sitemap.xml/route.site.ts`.
 - **Search page:** marked `noindex`, which covers every `/search/?q=` address. Don't block it in `robots.txt`, or search engines won't see the `noindex`.
@@ -164,7 +171,7 @@ The table of contents, heading links, reading time, related guides and syntax hi
 
 ## Topics
 
-Topics live in `src/lib/topics.ts`. Adding one there creates its page, homepage section and menu link.
+Topics live in `src/lib/topics.ts`. Adding one there creates its page, homepage section and footer link.
 
 ## Search
 
