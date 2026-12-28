@@ -30,6 +30,8 @@ export const viewport: Viewport = {
   ],
 };
 
+// PRIVACY: before adding an analytics or ad script to this layout, update
+// src/app/privacy/page.tsx. The comments there show which section to change.
 const applySavedTheme = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

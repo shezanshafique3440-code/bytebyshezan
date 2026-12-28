@@ -106,9 +106,9 @@ export default async function GuidePage({ params }: Props) {
               I’m {author.name}, a freelance full stack developer and AI engineer
               in {author.location}. Tell me what you’re trying to build or fix.
             </p>
-            <a className="button" href={hireHref}>
+            <Link className="button" href={hireHref}>
               Hire me
-            </a>
+            </Link>
           </div>
         </section>
       )}

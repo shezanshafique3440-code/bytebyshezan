@@ -1,6 +1,7 @@
 "use client";
 
-/** The saved choice is applied before first paint by the script in layout.tsx. */
+/** The saved choice is applied before first paint by the script in layout.tsx.
+ *  It is described in the privacy policy, so update that if the storage changes. */
 export function ThemeToggle() {
   function toggle() {
     const root = document.documentElement;

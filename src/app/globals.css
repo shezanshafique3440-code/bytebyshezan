@@ -50,7 +50,7 @@ h1, h2, h3 {
 
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; }
-ul:not(.prose ul) { list-style: none; }
+ul:not(:is(.prose, .copy) ul) { list-style: none; }
 
 a {
   color: var(--link);
@@ -143,7 +143,8 @@ mark, .highlight {
 .wordmark .highlight { padding-right: 0.05em; }
 .site-header .wordmark { margin-right: auto; }
 
-.site-nav ul { display: flex; gap: 1.75rem; }
+.site-nav ul { display: flex; gap: 1.5rem; }
+.site-nav-hire { display: none; }
 .site-nav a {
   display: block;
   padding-block: 0.5rem;
@@ -152,6 +153,9 @@ mark, .highlight {
 }
 .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 .site-nav a:hover { color: var(--link); text-decoration: underline; }
+
+.header-hire { margin: 0 0 0 0.75rem; padding: 0.45rem 1rem; font-size: 1.0625rem; }
+.header-hire[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 
 .icon-button, .menu-button {
   min-width: 2.75rem;
@@ -184,6 +188,13 @@ mark, .highlight {
   .site-nav ul { display: block; }
   .site-nav li { border-top: 1px solid var(--rule); }
   .site-nav a { padding-block: 0.85rem; font-size: 1.25rem; }
+}
+
+/* Too narrow for the header button, so "Hire me" leads the menu instead. */
+@media (max-width: 27.99rem) {
+  .site-header-bar { column-gap: 0.25rem; }
+  .header-hire { display: none; }
+  .site-nav-hire { display: block; font-weight: 700; }
 }
 
 /* Homepage */
@@ -349,6 +360,21 @@ mark, .highlight {
 .passages h3 { font-size: 1.1875rem; letter-spacing: -0.01em; }
 .passages p { margin-top: 0.35rem; overflow-wrap: anywhere; }
 
+/* Pages */
+
+.page-intro { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.page-intro h1 { max-width: 50rem; font-size: clamp(2.25rem, 5.5vw, 3.75rem); letter-spacing: -0.03em; }
+.page-intro .article-lead { margin-bottom: 0; }
+
+.copy { max-width: 38rem; }
+.copy > * + * { margin-top: 1rem; }
+.copy h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+.copy > * + h3 { margin-top: 1.75rem; }
+.copy h3 + * { margin-top: 0.5rem; }
+.copy :is(ul, ol) { padding-left: 1.5rem; }
+.copy li + li { margin-top: 0.5rem; }
+.copy a { overflow-wrap: anywhere; }
+
 /* Footer */
 
 .site-footer {
@@ -366,6 +392,12 @@ mark, .highlight {
 .site-footer li a { display: inline-block; padding-block: 0.3rem; overflow-wrap: anywhere; }
 .site-footer-legal { grid-column: 1 / -1; color: var(--ink-soft); font-size: 1rem; }
 
-@media (min-width: 48rem) {
-  .site-footer-columns { grid-template-columns: 1fr auto auto; }
+@media (min-width: 40rem) {
+  .site-footer-columns { grid-template-columns: auto auto auto; justify-content: space-between; }
+  .site-footer-intro { grid-column: 1 / -1; }
+}
+
+@media (min-width: 70rem) {
+  .site-footer-columns { grid-template-columns: 1fr auto auto auto; }
+  .site-footer-intro { grid-column: auto; }
 }

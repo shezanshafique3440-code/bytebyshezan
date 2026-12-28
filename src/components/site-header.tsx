@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/site.config";
+import { hireHref, siteConfig } from "@/site.config";
 import { ThemeToggle } from "./theme-toggle";
 import { Wordmark } from "./wordmark";
 
@@ -31,6 +31,13 @@ export function SiteHeader() {
         </Link>
         <nav id="site-nav" aria-label="Main" className="site-nav" data-open={open}>
           <ul>
+            {hireHref && (
+              <li className="site-nav-hire">
+                <Link href={hireHref} onClick={() => setOpen(false)}>
+                  <span className="highlight">Hire me</span>
+                </Link>
+              </li>
+            )}
             {siteConfig.nav.map(({ label, href }) => (
               <li key={href}>
                 <Link
@@ -44,6 +51,16 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+        {hireHref && (
+          <Link
+            href={hireHref}
+            className="button header-hire"
+            aria-current={pathname === hireHref ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            Hire me
+          </Link>
+        )}
         <ThemeToggle />
         <button
           ref={menuButton}

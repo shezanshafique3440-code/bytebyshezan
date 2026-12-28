@@ -1,0 +1,129 @@
+import Link from "next/link";
+import { Band } from "@/components/band";
+import { PageIntro } from "@/components/page-intro";
+import { formatDate } from "@/lib/guides";
+import { pageMetadata } from "@/lib/metadata";
+import { siteConfig, whatsappHref } from "@/site.config";
+
+const { author, email, name } = siteConfig;
+
+export const metadata = pageMetadata(
+  "Privacy Policy",
+  `What ${name} stores, what it doesn’t, and what happens when you get in touch.`,
+  "/privacy/",
+);
+
+// UPDATE: change this date whenever the policy below changes.
+const updated = "2026-12-28";
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <PageIntro title="Privacy Policy">
+        This site has no accounts, forms, analytics, ads or newsletter, and it
+        doesn’t set cookies.
+      </PageIntro>
+
+      {/*
+        UPDATE: the summary above must stay true. When you add one of these, take
+        it out of the summary and add a section for it below:
+
+        - Analytics: name the provider, what it collects, whether it uses cookies,
+          how long data is kept and how to opt out.
+        - Ads: name the network, its cookies and personalisation, and how visitors
+          give or refuse consent. Ad networks often require specific wording.
+        - Newsletter: name the service, what you collect (such as the email
+          address), why, and how to unsubscribe.
+        - A form or embedded content (video, maps, social posts): say what is sent
+          and to whom.
+
+        Some of these need consent before they load. Check the rules that apply to
+        your visitors.
+      */}
+
+      <Band id="who" title="Who runs this site">
+        <p>
+          {name} is run by {author.name} in {author.location}, {author.country}.
+          {email && (
+            <>
+              {" "}
+              For any privacy question, email <a href={`mailto:${email}`}>{email}</a>.
+            </>
+          )}
+        </p>
+      </Band>
+
+      {/* UPDATE: list every new localStorage, sessionStorage or cookie value here. */}
+      <Band id="browser" title="What’s saved in your browser">
+        <p>
+          If you use the light and dark mode button, your choice is saved in your
+          browser’s local storage under the name “theme”. It stays on your device
+          and isn’t sent to me. Clearing this site’s data in your browser removes it.
+        </p>
+        <p>Nothing is saved there if you never use the button.</p>
+      </Band>
+
+      {/* UPDATE: change this if search starts using an outside service. */}
+      <Band id="search" title="Search">
+        <p>
+          <Link href="/search/">Search</Link> runs in your browser. Your words
+          aren’t sent anywhere as you type.
+        </p>
+        <p>
+          They are added to the page address so you can share or return to a search.
+          That means they can appear in your browser history, and reaching the page
+          again through that address sends them to the site’s host.
+        </p>
+      </Band>
+
+      {/* UPDATE: name the host here once it is chosen, and link to its privacy policy. */}
+      <Band id="hosting" title="Hosting logs">
+        <p>
+          Like any website, this one is delivered by a hosting company. Its servers
+          receive your IP address, browser type and the address of each page you
+          open, and may keep them in logs for security and to run the service. The
+          host’s own policy decides how long those logs are kept.
+        </p>
+        <p>
+          Fonts and other files come from the same place as the site. No page
+          loads content from another company.
+        </p>
+      </Band>
+
+      {/* UPDATE: change the provider if the address in site.config.ts moves off Gmail. */}
+      <Band id="contact" title={whatsappHref ? "Email and WhatsApp" : "Email"}>
+        <p>
+          If you email me, I receive your address, your message and anything you
+          attach. I use them to reply and to discuss the work you asked about. The
+          messages are stored in Gmail, so Google also processes them.
+        </p>
+        {whatsappHref && (
+          <p>
+            If you message me on WhatsApp, I see your number, your profile details
+            and your messages. WhatsApp handles them under its own privacy policy.
+          </p>
+        )}
+        <p>
+          You can ask me what I hold about you, or ask me to correct or delete it.
+        </p>
+      </Band>
+
+      <Band id="links" title="Links to other sites">
+        <p>
+          Guides may link to other websites. Those sites have their own privacy
+          policies.
+        </p>
+      </Band>
+
+      <Band id="changes" title="Changes to this policy">
+        <p>
+          I’ll update this page before adding anything that changes how your data is
+          handled.
+        </p>
+        <p className="meta">
+          Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+        </p>
+      </Band>
+    </>
+  );
+}

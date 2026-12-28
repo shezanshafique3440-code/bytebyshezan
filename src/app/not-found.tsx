@@ -10,9 +10,17 @@ export default function NotFound() {
       <p className="article-lead">
         The address may be mistyped, or the page may have moved.
       </p>
-      <p>
-        <Link href="/guides/">See all guides</Link>
-      </p>
+      <ul className="inline-links">
+        <li>
+          <Link href="/">Go to the homepage</Link>
+        </li>
+        <li>
+          <Link href="/guides/">See all guides</Link>
+        </li>
+        <li>
+          <Link href="/search/">Search the guides</Link>
+        </li>
+      </ul>
     </div>
   );
 }

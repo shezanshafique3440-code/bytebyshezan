@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { siteConfig, socialLinks } from "@/site.config";
+import { hireHref, siteConfig, socialLinks, whatsappHref } from "@/site.config";
 import { Wordmark } from "./wordmark";
 
 export function SiteFooter() {
-  const { author, email, name, nav, tagline } = siteConfig;
-  const hasContact = email !== "" || socialLinks.length > 0;
+  const { author, email, footerNav, name, nav, tagline } = siteConfig;
+  const hasContact = email !== "" || whatsappHref !== "" || socialLinks.length > 0;
 
   return (
     <footer className="site-footer">
@@ -15,7 +15,7 @@ export function SiteFooter() {
           </Link>
           <p>{tagline}.</p>
         </div>
-        <nav aria-label="Footer">
+        <nav aria-label="Guides and pages">
           <h2>Read</h2>
           <ul>
             {nav.map(({ label, href }) => (
@@ -25,13 +25,33 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
+        <nav aria-label="Contact and policies">
+          <h2>Site</h2>
+          <ul>
+            {hireHref && (
+              <li>
+                <Link href={hireHref}>Hire me</Link>
+              </li>
+            )}
+            {footerNav.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         {hasContact && (
           <div>
-            <h2>Contact</h2>
+            <h2>Get in touch</h2>
             <ul>
               {email && (
                 <li>
                   <a href={`mailto:${email}`}>{email}</a>
+                </li>
+              )}
+              {whatsappHref && (
+                <li>
+                  <a href={whatsappHref}>WhatsApp</a>
                 </li>
               )}
               {socialLinks.map(({ label, href }) => (

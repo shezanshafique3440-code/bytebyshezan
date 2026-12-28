@@ -14,9 +14,24 @@ Practical AI guides for small business owners and beginner developers. Built wit
 
 ## Before you publish
 
-Fill in `url` and `social` in `src/site.config.ts`. Empty values are hidden on the site, and canonical URLs are left out until `url` is set.
+Fill in `url`, `whatsapp` and `social` in `src/site.config.ts`. Empty values are hidden on the site, and canonical URLs are left out until `url` is set. Write the WhatsApp number with its country code, such as `"+92 300 0000000"`.
 
-"Hire me" at the end of each guide opens an email to `email`. When the Hire me page exists, set `hirePage` to its path, such as `/hire/`.
+Every "Hire me" link opens the page set in `hirePage`.
+
+## Pages
+
+| Page | File |
+| --- | --- |
+| About, including projects | `src/app/about/page.tsx` |
+| Hire me | `src/app/hire/page.tsx` |
+| Contact | `src/app/contact/page.tsx` |
+| Privacy Policy | `src/app/privacy/page.tsx` |
+| Affiliate Disclosure | `src/app/affiliate-disclosure/page.tsx` |
+| 404 | `src/app/not-found.tsx` |
+
+Update the Privacy Policy before you add analytics, ads, a newsletter, a form or embedded content, and name your host there once you choose one. `UPDATE:` comments in the file mark what to change.
+
+Update the Affiliate Disclosure before you publish the first affiliate link. Put "(affiliate link)" beside every such link, as that page promises.
 
 ## Add a guide
 

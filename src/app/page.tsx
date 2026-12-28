@@ -4,7 +4,7 @@ import { GuideList } from "@/components/guide-list";
 import { NoGuides } from "@/components/no-guides";
 import { getGuides } from "@/lib/guides";
 import { topics } from "@/lib/topics";
-import { siteConfig, socialLinks } from "@/site.config";
+import { hireHref, siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
   alternates: siteConfig.url ? { canonical: "/" } : undefined,
@@ -15,7 +15,7 @@ const guidesPerTopic = 3;
 
 export default async function HomePage() {
   const guides = await getGuides();
-  const { author, email } = siteConfig;
+  const { author } = siteConfig;
 
   return (
     <>
@@ -105,22 +105,19 @@ export default async function HomePage() {
             owners and beginner developers who want to use AI for something
             practical.
           </p>
-          {(email || socialLinks.length > 0) && (
-            <ul className="inline-links">
-              {email && (
-                <li>
-                  <a href={`mailto:${email}`}>Email me</a>
-                </li>
-              )}
-              {socialLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <a href={href} rel="me">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul className="inline-links">
+            <li>
+              <Link href="/about/">More about me</Link>
+            </li>
+            {hireHref && (
+              <li>
+                <Link href={hireHref}>Hire me</Link>
+              </li>
+            )}
+            <li>
+              <Link href="/contact/">Contact</Link>
+            </li>
+          </ul>
         </div>
       </section>
     </>
