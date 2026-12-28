@@ -6,10 +6,17 @@ import { homeTitle } from "@/lib/metadata";
 import { siteConfig, siteUrl } from "@/site.config";
 import "./globals.css";
 
-const sans = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
+// "optional" never swaps a font in after the text has been drawn. A late swap rewraps
+// the text and makes the page jump. On a very slow first visit the reader sees the
+// fallback font instead, and these ones on the next page.
+const sans = Familjen_Grotesk({
+  subsets: ["latin"],
+  display: "optional",
+  variable: "--font-sans",
+});
 const serif = Literata({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  display: "optional",
   variable: "--font-serif",
 });
 
