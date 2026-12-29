@@ -4,6 +4,7 @@ import { type FormEvent, useMemo, useRef, useState } from "react";
 import { exampleQuestions, exampleText } from "@/lib/your-text/example";
 import { markWords, maxTextLength, searchText } from "@/lib/your-text/search";
 import type { Passage } from "@/lib/your-text/split";
+import { useEarlyInput } from "@/lib/use-early-input";
 import { CopyButton } from "./copy-button";
 import { Field } from "./field";
 
@@ -25,6 +26,7 @@ export function YourStore() {
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [missing, setMissing] = useState<"text" | "question" | null>(null);
   const nextId = useRef(0);
+  useEarlyInput({ "your-text": setText, "your-question": setQuestion });
 
   const tooLong = text.length > maxTextLength;
   const search = useMemo(() => (tooLong ? null : searchText(text)), [text, tooLong]);

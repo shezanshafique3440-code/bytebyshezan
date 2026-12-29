@@ -3,7 +3,7 @@ import { ChatbotCalculator } from "@/components/chatbot-calculator";
 import { JsonLd } from "@/components/json-ld";
 import Link from "@/components/link";
 import { PageIntro } from "@/components/page-intro";
-import { calculatorPath, yourStorePath } from "@/lib/paths";
+import { calculatorPath, storeChatbotPath, yourStorePath } from "@/lib/paths";
 import { getGuides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbData, webAppData } from "@/lib/structured-data";
@@ -91,7 +91,8 @@ export default async function CalculatorPage() {
         )}
         <p>
           <Link href={yourStorePath}>Try a chatbot’s search on your own text</Link> to see
-          which customer questions your pages already answer.
+          which customer questions your pages already answer, or see{" "}
+          <Link href={storeChatbotPath}>what a store chatbot from me includes</Link>.
         </p>
         <p>
           If the numbers look promising, tell me what your customers ask and I’ll tell you

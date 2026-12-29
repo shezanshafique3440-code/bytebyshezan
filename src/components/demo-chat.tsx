@@ -8,6 +8,7 @@ import {
   fixedReply,
   maxQuestionLength,
 } from "@/lib/demo/store";
+import { useEarlyInput } from "@/lib/use-early-input";
 import { Field } from "./field";
 
 type Exchange = {
@@ -85,6 +86,7 @@ export function DemoChat() {
   const [error, setError] = useState<string>();
   const [waiting, setWaiting] = useState(false);
   const nextId = useRef(0);
+  useEarlyInput({ "demo-question": setQuestion });
 
   async function submit(event: FormEvent) {
     event.preventDefault();

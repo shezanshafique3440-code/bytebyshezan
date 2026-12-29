@@ -6,6 +6,7 @@ import { MiniCalculator } from "@/components/mini-calculator";
 import { SelectedProjects } from "@/components/selected-projects";
 import { getGuides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
+import { demoPath } from "@/lib/paths";
 import { websiteData } from "@/lib/structured-data";
 import { hireHref, siteConfig } from "@/site.config";
 
@@ -38,14 +39,14 @@ export default async function HomePage() {
             I build AI chatbots, automations and web apps.
           </p>
           <div className="actions">
+            <Link className="button" href={demoPath}>
+              Try the chatbot demo
+            </Link>
             {hireHref && (
-              <Link className="button" href={hireHref}>
+              <Link className="button button-plain" href={hireHref}>
                 Hire me
               </Link>
             )}
-            <Link className="button button-plain" href="/projects/">
-              See projects
-            </Link>
           </div>
         </div>
 

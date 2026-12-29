@@ -72,7 +72,8 @@ export default function PrivacyPage() {
           aren’t sent anywhere as you type.
         </p>
         <p>
-          They are added to the page address so you can share or return to a search.
+          They are added to the page address so you can share or return to a search, and
+          when you search from the Guides page.
           That means they can appear in your browser history, and reaching the page
           again through that address sends them to Cloudflare, which hosts the site.
         </p>

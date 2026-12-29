@@ -1,4 +1,5 @@
-import { generic, isLight, isShortNumber, isTypo, toKeys } from "./words.ts";
+import { findDestination, worldwideWords } from "./places.ts";
+import { generic, isLight, isShortNumber, isTypo, toKey, toKeys } from "./words.ts";
 
 /**
  * A small keyword search with typo handling, shared by both demos. It needs no database
@@ -21,7 +22,11 @@ export function createSearch<Item>(
   },
 ) {
   const { words, minScore, related = () => [] } = options;
-  const index = items.map((item) => ({ item, keys: new Set(toKeys(words(item))) }));
+  const index = items.map((item) => ({
+    item,
+    text: words(item),
+    keys: new Set(toKeys(words(item))),
+  }));
   const vocabulary = new Set(index.flatMap(({ keys }) => [...keys]));
   const known = [...vocabulary, ...generic];
 
@@ -37,12 +42,14 @@ export function createSearch<Item>(
 
   /**
    * Scores run from 0 to 1: how much of the question's meaningful words an item covers.
-   * Words the text never uses count against every item.
+   * Words the text never uses count against every item. A question about delivery to a
+   * country is only answered by an item that covers that country.
    */
   return function search(question: string): { score: number; matches: Match<Item>[] } {
+    const destination = findDestination(question);
     const asked = [
       ...new Set(
-        toKeys(question)
+        toKeys(destination?.rest ?? question)
           .map((key) =>
             known.includes(key) || related(key).some((other) => vocabulary.has(other))
               ? key
@@ -58,6 +65,7 @@ export function createSearch<Item>(
     if (total === 0) return { score: 0, matches: [] };
 
     const ranked = index
+      .filter(({ text }) => !destination || destination.isCovered(text))
       .map(({ item, keys }) => {
         const hits = asked.filter((one) => one.keys.some((key) => keys.has(key)));
         return {
@@ -68,7 +76,10 @@ export function createSearch<Item>(
               (sum, { keys: [own], weight }) => sum + (keys.has(own) ? weight : weight * relatedShare),
               0,
             ) / total,
-          keys: hits.flatMap((one) => one.keys.filter((key) => keys.has(key))),
+          keys: [
+            ...hits.flatMap((one) => one.keys.filter((key) => keys.has(key))),
+            ...(destination ? toKeys(question).concat(worldwideWords.map(toKey)) : []),
+          ],
         };
       })
       .sort((a, b) => b.score - a.score);

@@ -11,6 +11,7 @@ import {
 } from "@/lib/chatbot-cost";
 import { calculatorPath } from "@/lib/paths";
 import { useAnnouncement } from "@/lib/use-announcement";
+import { useEarlyInput } from "@/lib/use-early-input";
 import { Field } from "./field";
 import Link from "./link";
 
@@ -30,6 +31,10 @@ export function MiniCalculator() {
     minutes: exampleValues.minutes,
     hourlyValue: exampleValues.hourlyValue,
   });
+
+  const save = (name: keyof typeof values) => (value: string) =>
+    setValues((all) => ({ ...all, [name]: value }));
+  useEarlyInput(Object.fromEntries(questions.map(({ name }) => [`mini-${name}`, save(name)])));
 
   const amounts = {
     conversations: parseAmount(values.conversations),

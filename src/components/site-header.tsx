@@ -23,6 +23,12 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  /** Exact page, or another page in the same section, such as one guide under Guides. */
+  function getCurrent(href: string) {
+    if (pathname === href) return "page" as const;
+    return pathname.startsWith(`/${href.split("/")[1]}/`) || undefined;
+  }
+
   return (
     <header className="site-header">
       <div className="wrap site-header-bar">
@@ -42,7 +48,7 @@ export function SiteHeader() {
               <li key={href}>
                 <Link
                   href={href}
-                  aria-current={pathname === href ? "page" : undefined}
+                  aria-current={getCurrent(href)}
                   onClick={() => setOpen(false)}
                 >
                   {label}

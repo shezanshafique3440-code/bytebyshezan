@@ -366,6 +366,7 @@ main:has(> .on-yellow:last-child) + .site-footer { margin-top: 0; border-top: 0;
 }
 
 .moment-hire { display: grid; gap: 1.5rem 3.5rem; align-items: end; }
+.moment-hire .demo-hire-more { margin-top: 1rem; font-size: 1.125rem; }
 .moment-hire p { max-width: 34rem; font-size: 1.3125rem; line-height: 1.5; }
 
 @media (min-width: 60rem) {
@@ -617,6 +618,33 @@ main:has(> .on-yellow:last-child) + .site-footer { margin-top: 0; border-top: 0;
 }
 
 /* Search */
+
+.guide-search { max-width: 38rem; margin-top: 1.75rem; }
+.guide-search label { font: 700 1.125rem/1.4 var(--sans); }
+.guide-search > div { display: flex; margin-top: 0.4rem; }
+.guide-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--control);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.5 var(--sans);
+}
+.guide-search .button { margin: 0; border: 0; cursor: pointer; }
+
+/* Service page */
+
+.scope { display: grid; gap: 2rem 3rem; }
+.copy.scope > * + * { margin-top: 0; }
+.scope h3 + ul { margin-top: 0.75rem; }
+.price { font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.15 var(--sans); letter-spacing: -0.02em; }
+.faq > div + div { margin-top: 1.75rem; }
+
+@media (min-width: 48rem) {
+  .scope { grid-template-columns: 1fr 1fr; }
+}
 
 /* A match can end mid-word, so side padding would split the word. */
 .search mark { padding-inline: 0; }

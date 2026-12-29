@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/page-intro";
 import { ProjectVisual } from "@/components/project-visual";
 import { getGuides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
+import { storeChatbotPath } from "@/lib/paths";
 import { caseStudies } from "@/lib/projects";
 import { breadcrumbData, projectData } from "@/lib/structured-data";
 import { hireHref } from "@/site.config";
@@ -74,7 +75,8 @@ export default async function ProjectPage({ params }: Props) {
         {project.demo && (
           <p>
             <Link href={project.demo}>Try a small demo of the same approach</Link>, built
-            for a made-up shoe store. It isn’t the client’s chatbot.
+            for a made-up shoe store. It isn’t the client’s chatbot. If you run a store, see{" "}
+            <Link href={storeChatbotPath}>what I’d include in yours</Link>.
           </p>
         )}
         {guide && guideIsPublished && (

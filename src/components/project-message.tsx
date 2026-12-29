@@ -2,6 +2,7 @@
 
 import { type MouseEvent, useState } from "react";
 import { type ProjectDetails, buildProjectMessage } from "@/lib/project-message";
+import { useEarlyInput } from "@/lib/use-early-input";
 import { CopyButton } from "./copy-button";
 import { Field } from "./field";
 
@@ -30,6 +31,15 @@ export function ProjectMessage({
 }) {
   const [details, setDetails] = useState(empty);
   const [checked, setChecked] = useState(false);
+
+  useEarlyInput(
+    Object.fromEntries(
+      Object.keys(empty).map((name) => [
+        `message-${name}`,
+        (value) => setDetails((all) => ({ ...all, [name]: value })),
+      ]),
+    ),
+  );
 
   const message = buildProjectMessage(to, details);
   const errors = {

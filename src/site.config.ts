@@ -1,4 +1,4 @@
-import { calculatorPath, demoPath, yourStorePath } from "./lib/paths";
+import { calculatorPath, demoPath, storeChatbotPath, yourStorePath } from "./lib/paths";
 import { topics } from "./lib/topics";
 
 /**
@@ -31,6 +31,12 @@ export const siteConfig = {
   /** WhatsApp number with country code, such as "+92 300 0000000". */
   whatsapp: "",
 
+  /**
+   * Starting price of the online store chatbot, such as "$500". While blank, the service
+   * page says "Fixed quote after a short discussion".
+   */
+  storeChatbotPrice: "",
+
   /** Path of the Hire me page. While blank, "Hire me" links to the email. */
   hirePage: "/hire/",
 
@@ -58,11 +64,11 @@ export const siteConfig = {
 
   /** Header menu. Keep it short: the footer and the All guides page list the topics. */
   nav: [
-    { label: "All guides", href: "/guides/" },
+    { label: "Demo", href: demoPath },
+    { label: "Services", href: storeChatbotPath },
     { label: "Projects", href: "/projects/" },
-    { label: "Calculator", href: calculatorPath },
+    { label: "Guides", href: "/guides/" },
     { label: "About", href: "/about/" },
-    { label: "Search", href: "/search/" },
   ],
 
   footerGuides: [
@@ -72,6 +78,7 @@ export const siteConfig = {
   ],
 
   footerNav: [
+    { label: "Online store chatbots", href: storeChatbotPath },
     { label: "Projects", href: "/projects/" },
     { label: "Chatbot cost calculator", href: calculatorPath },
     { label: "Chatbot demo", href: demoPath },

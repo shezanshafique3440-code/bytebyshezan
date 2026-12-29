@@ -77,6 +77,7 @@ Push, then open an old guide link and check that it lands on the same guide at t
 | Page | File |
 | --- | --- |
 | Chatbot cost calculator | `src/app/tools/chatbot-cost-calculator/page.tsx` |
+| Online store chatbot service | `src/app/services/online-store-chatbot/page.tsx` |
 | Shoe store demo | `src/app/demo/support-chatbot/page.tsx` |
 | Try it with your own text | `src/app/demo/your-store/page.tsx` |
 | Projects and case studies | `src/lib/projects.ts` |
@@ -104,6 +105,10 @@ The calculator's formulas are in `src/lib/chatbot-cost.ts`, and its example numb
 The message builder on the Hire me page offers the services in `src/lib/services.ts`. Its WhatsApp button appears once `whatsapp` is set in `src/site.config.ts`.
 
 Neither of these stores or sends anything, and the Privacy Policy says so. Update that page before changing this.
+
+### Service page
+
+The lists, steps and questions are at the top of `src/app/services/online-store-chatbot/page.tsx`. Set `storeChatbotPrice` in `src/site.config.ts`, for example to `"$500"`, to show "From $500". While it is blank, the page says "Fixed quote after a short discussion".
 
 ### Shoe store demo
 
@@ -143,7 +148,7 @@ To try the demo on your computer, run `npm run preview`. To include a model, fir
 
 `/demo/your-store/` splits pasted text into passages (`src/lib/your-text/split.ts`) and searches them in the browser. It has no network or storage calls, and the page and the Privacy Policy both say so.
 
-It shares its search engine, `src/lib/search/`, with the shoe store demo, but none of the store's words. `src/lib/your-text/related.ts` lists everyday words that mean the same thing. Keep it general: a word that suits only one trade doesn't belong there.
+It shares its search engine, `src/lib/search/`, with the shoe store demo, but none of the store's words. `src/lib/search/places.ts` lets a question that names a country match text about worldwide delivery, but not text that limits delivery to other places. `src/lib/your-text/related.ts` lists everyday words that mean the same thing. Keep it general: a word that suits only one trade doesn't belong there.
 
 `src/lib/your-text/test-texts.ts` has 5 invented texts with 6 questions each. Questions marked `missed` are known misses, because the search matches words and not meaning. If you improve it, those tests fail so that you can remove the mark.
 
@@ -151,7 +156,7 @@ It shares its search engine, `src/lib/search/`, with the shoe store demo, but no
 
 `src/lib/projects.ts` lists every project. A project gets its own page, link and sitemap entry once its `caseStudy` is filled in. Leave out `about`, `problem` or `decisions` when there is nothing true to say, and the page skips that section. Set `selected: true` on the two projects to show on the homepage and the Hire me page. Don't name a client who hasn't agreed to it.
 
-The header menu is kept short on purpose. Topic links are in the footer and on the All guides page.
+The header menu is kept short on purpose. Topics, the calculator and search are in the footer. The Guides page also has the topics and a search box.
 
 Update the Privacy Policy before you add analytics, ads, a newsletter, a form or embedded content, or if you move off Cloudflare. `UPDATE:` comments in the file mark what to change.
 
@@ -160,7 +165,7 @@ Update the Affiliate Disclosure before you publish the first affiliate link. Put
 ## Search engines and sharing
 
 - **Page tags:** `pageMetadata()` in `src/lib/metadata.ts` writes the title, description, canonical, Open Graph and Twitter tags. Use it for every new page, with a title and description no other page has.
-- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), BlogPosting (guides), CreativeWork (case studies), WebApplication (calculator and demo) and BreadcrumbList (guides and case studies) from the site config and frontmatter.
+- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), BlogPosting (guides), CreativeWork (case studies), Service and FAQPage (service page), WebApplication (calculator and demo) and BreadcrumbList (guides and case studies) from the site config and frontmatter.
 - **Share image:** drawn at build time by `src/app/share-image.png/route.site.tsx`.
 - **Sitemap and RSS:** guides are added automatically and drafts are left out. Add any other new page to the list in `src/app/sitemap.xml/route.site.ts`.
 - **Search page:** marked `noindex`, which covers every `/search/?q=` address. Don't block it in `robots.txt`, or search engines won't see the `noindex`.

@@ -93,6 +93,41 @@ export function webAppData(name: string, description: string, path: string) {
   };
 }
 
+export function serviceData(name: string, description: string, path: string, price: string) {
+  // Only a price in dollars is put into numbers a search engine can read.
+  const dollars = /^\$([\d,]+(?:\.\d\d)?)$/.exec(price)?.[1].replaceAll(",", "");
+  return {
+    "@context": context,
+    "@type": "Service",
+    name,
+    description,
+    provider: authorReference,
+    ...(siteUrl && { url: siteUrl + path }),
+    ...(dollars && {
+      offers: {
+        "@type": "Offer",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: dollars,
+          priceCurrency: "USD",
+        },
+      },
+    }),
+  };
+}
+
+export function faqData(questions: { question: string; answer: string }[]) {
+  return {
+    "@context": context,
+    "@type": "FAQPage",
+    mainEntity: questions.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
 /** Breadcrumbs are a list of addresses, so they also need the site's. */
 export function breadcrumbData(trail: { name: string; path: string }[]) {
   if (!siteUrl) return null;

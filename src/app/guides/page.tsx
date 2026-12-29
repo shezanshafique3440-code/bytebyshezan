@@ -23,10 +23,17 @@ export default async function GuidesPage() {
             <Link href={`/topics/${slug}/`}>{name}</Link>
           </li>
         ))}
-        <li>
-          <Link href="/search/">Search</Link>
-        </li>
       </ul>
+      {/* An ordinary form that opens the search page, so it works without JavaScript. */}
+      <form className="guide-search" action="/search/" role="search">
+        <label htmlFor="guide-search">Search the guides</label>
+        <div>
+          <input id="guide-search" type="search" name="q" enterKeyHint="search" required />
+          <button type="submit" className="button">
+            Search
+          </button>
+        </div>
+      </form>
       <div className="listing">
         {guides.length > 0 ? (
           <GuideList guides={guides} headingLevel="h2" showTopic />

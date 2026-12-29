@@ -11,6 +11,7 @@ import {
   parseAmount,
 } from "@/lib/chatbot-cost";
 import { useAnnouncement } from "@/lib/use-announcement";
+import { useEarlyInput } from "@/lib/use-early-input";
 import { Field } from "./field";
 
 const examples = {
@@ -62,6 +63,15 @@ function describeBreakEven(months: number | null) {
 
 export function ChatbotCalculator() {
   const [values, setValues] = useState(examples);
+
+  useEarlyInput(
+    Object.fromEntries(
+      [...monthly, ...comparison].map(({ name }) => [
+        `calc-${name}`,
+        (value) => setValues((all) => ({ ...all, [name]: value })),
+      ]),
+    ),
+  );
 
   const parse = ({ name, max }: Question) => parseAmount(values[name], max);
   const amount = (name: Name) => parseAmount(values[name]).value ?? 0;

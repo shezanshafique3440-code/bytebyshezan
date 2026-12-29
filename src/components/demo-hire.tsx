@@ -1,4 +1,5 @@
 import Link from "@/components/link";
+import { storeChatbotPath } from "@/lib/paths";
 import { hireHref } from "@/site.config";
 
 /** The yellow section that ends each demo. */
@@ -16,6 +17,9 @@ export function DemoHire({ title }: { title: string }) {
           <Link className="button" href={hireHref}>
             Hire me
           </Link>
+          <p className="demo-hire-more">
+            Or <Link href={storeChatbotPath}>see what’s included</Link> first.
+          </p>
         </div>
       </div>
     </section>
