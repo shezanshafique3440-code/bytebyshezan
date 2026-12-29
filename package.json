@@ -8,12 +8,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "npx serve out",
+    "preview": "npm run build && wrangler dev",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test \"src/**/*.test.ts\""
+    "typecheck": "next typegen && tsc --noEmit && tsc -p worker",
+    "test": "node --test \"src/**/*.test.ts\" \"worker/**/*.test.ts\"",
+    "demo:check": "node scripts/demo-check.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "gray-matter": "^4.0.3",
     "image-size": "^2.4.0",
     "marked": "^18.4.4",
@@ -23,12 +25,14 @@
     "shiki": "^4.8.2"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@fontsource/familjen-grotesk": "^5.3.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
   }
 }

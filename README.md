@@ -8,7 +8,7 @@ Practical AI guides for small business owners and beginner developers. Built wit
 | --- | --- |
 | `npm run dev` | Local server at http://localhost:3000 |
 | `npm run build` | Static site in `out/`, ready for any static host |
-| `npm run preview` | Serves the built `out/` folder |
+| `npm run preview` | Builds the site and runs it with its Worker, as Cloudflare does |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
 | `npm test` | Unit tests for the calculator maths and the message builder. Needs the Node version in `.node-version`. |
@@ -28,7 +28,7 @@ Every "Hire me" link opens the page set in `hirePage`.
 
 ## Hosting
 
-The site deploys to Cloudflare Workers static assets. `wrangler.jsonc` tells Cloudflare to serve the `out` folder and to use `404.html` for missing pages. No server code runs.
+The site deploys to Cloudflare Workers static assets. `wrangler.jsonc` tells Cloudflare to serve the `out` folder and to use `404.html` for missing pages. Every page is static. The only server code is the small Worker in `worker/`, which runs for `/api/` addresses and missing pages.
 
 | Cloudflare build setting | Value |
 | --- | --- |
@@ -52,44 +52,23 @@ For links within the site, use `Link` from `src/components/link.tsx`, not `next/
 
 Do this only once the new domain works, because browsers remember permanent redirects. Cloudflare's Redirect Rules don't cover `workers.dev` addresses, so a small Worker does it instead.
 
-Create `worker.ts` next to `wrangler.jsonc`:
+In `worker/index.ts`, import the new address and redirect before anything else:
 
 ```ts
-import { siteUrl } from "./src/site.config";
+import { siteUrl } from "../src/site.config.ts";
+```
 
-type Env = { ASSETS: { fetch(request: Request): Promise<Response> } };
-
-const worker = {
-  fetch(request: Request, env: Env) {
+```ts
     const { hostname, pathname, search } = new URL(request.url);
     if (hostname.endsWith(".workers.dev")) {
       return Response.redirect(siteUrl + pathname + search, 301);
     }
-    return env.ASSETS.fetch(request);
-  },
-};
-
-export default worker;
 ```
 
-Then change `wrangler.jsonc` to:
+The second block replaces the line that reads `const { pathname } = new URL(request.url);`. Then change two settings in `wrangler.jsonc`:
 
-```jsonc
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bytebyshezan",
-  "compatibility_date": "2026-12-17",
-  "main": "./worker.ts",
-  // Keeps the old address switched on, so it can redirect.
-  "workers_dev": true,
-  "assets": {
-    "directory": "./out",
-    "not_found_handling": "404-page",
-    "binding": "ASSETS",
-    "run_worker_first": true
-  }
-}
-```
+- Add `"workers_dev": true`, so the old address stays switched on and can redirect.
+- Change `run_worker_first` to `true`, so the Worker sees every request.
 
 Push, then open an old guide link and check that it lands on the same guide at the new domain. Keep the Worker's name, because the old address depends on it. Every request now runs the Worker, so it counts towards your plan's Workers request limit. Preview addresses on `workers.dev` will redirect too.
 
@@ -98,6 +77,7 @@ Push, then open an old guide link and check that it lands on the same guide at t
 | Page | File |
 | --- | --- |
 | Chatbot cost calculator | `src/app/tools/chatbot-cost-calculator/page.tsx` |
+| Chatbot demo | `src/app/demo/support-chatbot/page.tsx` |
 | Projects and case studies | `src/lib/projects.ts` |
 | About | `src/app/about/page.tsx` |
 | Hire me | `src/app/hire/page.tsx` |
@@ -122,7 +102,34 @@ The calculator's formulas are in `src/lib/chatbot-cost.ts`, and its example numb
 
 The message builder on the Hire me page offers the services in `src/lib/services.ts`. Its WhatsApp button appears once `whatsapp` is set in `src/site.config.ts`.
 
-Neither tool stores or sends anything, and the Privacy Policy says so. Update that page before changing this.
+Neither of these stores or sends anything, and the Privacy Policy says so. Update that page before changing this.
+
+### Chatbot demo
+
+The demo answers questions about a made-up shoe store. Each question goes through three steps on the server:
+
+1. **Search** the 12 entries in `src/lib/demo/store.ts` (`src/lib/demo/search.ts`).
+2. **Check the score** against `minScore`.
+3. **Answer or stop.** Above the score, Claude Haiku 5.5 gets only the matching entries (`worker/ask-model.ts`). Below it, the visitor gets the fixed reply and the model isn't called.
+
+The API key is read only from a Worker secret:
+
+1. In the Cloudflare dashboard, open **Workers & Pages**, select **bytebyshezan**, then **Settings**.
+2. Under **Variables and Secrets**, select **Add**.
+3. Choose the type **Secret**, name it `ANTHROPIC_API_KEY`, paste the key as its value and select **Deploy**.
+
+Don't put it under **Settings > Build**, which the running site can't read. Don't add it to `wrangler.jsonc` or any file in this repository. Without the key, typed questions get a message and the example answers still work.
+
+| Limit | Where it is set |
+| --- | --- |
+| 300 characters per question, 10 questions per visitor an hour, 200 model calls a day | `src/lib/demo/store.ts` |
+| 300 output tokens | `worker/ask-model.ts` |
+
+`worker/limits.ts` counts them in a Durable Object, because Cloudflare's own rate limiter only covers windows of up to a minute. Questions and answers are never saved or logged. Update the Privacy Policy before changing that.
+
+To try the whole demo on your computer, put `ANTHROPIC_API_KEY=your-key` in a file named `.dev.vars`, which Git ignores, and run `npm run preview`. The API route doesn't exist in `npm run dev`.
+
+`src/lib/demo/test-questions.ts` holds 25 test questions. `npm test` checks the search and score steps. `npm run demo:check` sends them through the whole demo, which spends a few model calls. To check a live site, run `npm run demo:check -- https://your-site`. It stops after 10 questions because of the hourly limit, so add the next question number to carry on: `npm run demo:check -- https://your-site 11`.
 
 ### Projects
 
@@ -137,7 +144,7 @@ Update the Affiliate Disclosure before you publish the first affiliate link. Put
 ## Search engines and sharing
 
 - **Page tags:** `pageMetadata()` in `src/lib/metadata.ts` writes the title, description, canonical, Open Graph and Twitter tags. Use it for every new page, with a title and description no other page has.
-- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), BlogPosting (guides), CreativeWork (case studies), WebApplication (calculator) and BreadcrumbList (guides and case studies) from the site config and frontmatter.
+- **Structured data:** `src/lib/structured-data.ts` builds Person (About), WebSite (homepage), BlogPosting (guides), CreativeWork (case studies), WebApplication (calculator and demo) and BreadcrumbList (guides and case studies) from the site config and frontmatter.
 - **Share image:** drawn at build time by `src/app/share-image.png/route.site.tsx`.
 - **Sitemap and RSS:** guides are added automatically and drafts are left out. Add any other new page to the list in `src/app/sitemap.xml/route.site.ts`.
 - **Search page:** marked `noindex`, which covers every `/search/?q=` address. Don't block it in `robots.txt`, or search engines won't see the `noindex`.

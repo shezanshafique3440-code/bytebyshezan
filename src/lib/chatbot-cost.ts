@@ -1,7 +1,5 @@
 /** The maths behind the chatbot cost calculator. Tested in chatbot-cost.test.ts. */
 
-export const calculatorPath = "/tools/chatbot-cost-calculator/";
-
 /** Starting numbers for both calculators, always labelled as examples. */
 export const exampleValues = {
   conversations: "200",

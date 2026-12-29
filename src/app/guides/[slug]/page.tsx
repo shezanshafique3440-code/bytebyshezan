@@ -6,7 +6,7 @@ import { CopyCode } from "@/components/copy-code";
 import { GuideList } from "@/components/guide-list";
 import { JsonLd } from "@/components/json-ld";
 import { ShareLinks } from "@/components/share-links";
-import { calculatorPath } from "@/lib/chatbot-cost";
+import { calculatorPath } from "@/lib/paths";
 import { formatDate, getGuides, getNeighbours, getRelated } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbData, guideData } from "@/lib/structured-data";

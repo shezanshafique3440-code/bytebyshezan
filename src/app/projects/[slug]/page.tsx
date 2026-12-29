@@ -71,6 +71,12 @@ export default async function ProjectPage({ params }: Props) {
             <li key={text}>{text}</li>
           ))}
         </ul>
+        {project.demo && (
+          <p>
+            <Link href={project.demo}>Try a small demo of the same approach</Link>, built
+            for a made-up shoe store. It isn’t the client’s chatbot.
+          </p>
+        )}
         {guide && guideIsPublished && (
           <p>
             I explain the approach step by step in{" "}

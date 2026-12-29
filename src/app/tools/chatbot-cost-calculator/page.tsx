@@ -3,10 +3,10 @@ import { ChatbotCalculator } from "@/components/chatbot-calculator";
 import { JsonLd } from "@/components/json-ld";
 import Link from "@/components/link";
 import { PageIntro } from "@/components/page-intro";
-import { calculatorPath } from "@/lib/chatbot-cost";
+import { calculatorPath } from "@/lib/paths";
 import { getGuides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbData, calculatorData } from "@/lib/structured-data";
+import { breadcrumbData, webAppData } from "@/lib/structured-data";
 import { hireHref } from "@/site.config";
 
 const title = "Chatbot cost calculator";
@@ -19,7 +19,7 @@ export default async function CalculatorPage() {
   const guides = (await getGuides()).filter(({ calculator }) => calculator);
   return (
     <>
-      <JsonLd data={calculatorData(title, description)} />
+      <JsonLd data={webAppData(title, description, calculatorPath)} />
       <JsonLd
         data={breadcrumbData([
           { name: "Home", path: "/" },

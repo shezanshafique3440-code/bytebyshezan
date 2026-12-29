@@ -1,7 +1,8 @@
 import Link from "@/components/link";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
-import { calculatorPath } from "@/lib/chatbot-cost";
+import { questionsPerHour } from "@/lib/demo/store";
+import { calculatorPath, demoPath } from "@/lib/paths";
 import { formatDate } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig, whatsappHref } from "@/site.config";
@@ -15,14 +16,14 @@ export const metadata = pageMetadata(
 );
 
 // UPDATE: change this date whenever the policy below changes.
-const updated = "2026-12-28";
+const updated = "2026-12-29";
 
 export default function PrivacyPage() {
   return (
     <>
       <PageIntro title="Privacy Policy">
         This site has no accounts, analytics, ads or newsletter, and it doesn’t set
-        cookies. Its calculator and message builder keep what you type in your browser.
+        cookies. Only the chatbot demo sends what you type to a server.
       </PageIntro>
 
       {/*
@@ -74,6 +75,31 @@ export default function PrivacyPage() {
           They are added to the page address so you can share or return to a search.
           That means they can appear in your browser history, and reaching the page
           again through that address sends them to Cloudflare, which hosts the site.
+        </p>
+      </Band>
+
+      {/*
+        UPDATE: change this if the demo starts saving questions, changes its AI provider
+        or turns on Cloudflare logging (see "observability" in wrangler.jsonc).
+      */}
+      <Band id="demo" title="Chatbot demo">
+        <p>
+          When you type a question in the <Link href={demoPath}>chatbot demo</Link>, it’s
+          sent to a small program that runs on Cloudflare. If the store’s entries match,
+          the question and those entries are passed to Anthropic, whose AI model writes the
+          answer. The example questions aren’t sent anywhere.
+        </p>
+        <p>
+          I don’t save or log questions or answers. Cloudflare and Anthropic process them
+          for me and may keep them for a time under their own policies. You can read{" "}
+          <a href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a>.
+          Please don’t enter personal information.
+        </p>
+        <p>
+          To limit each visitor to {questionsPerHour} questions an hour, the program keeps
+          a scrambled code made from your IP address, with the times of your questions. Each
+          time is deleted after about an hour. A daily count of model calls is kept too, with
+          nothing about who made them.
         </p>
       </Band>
 

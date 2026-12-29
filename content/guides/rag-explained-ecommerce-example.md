@@ -108,6 +108,8 @@ Can I return shoes I've worn once?
 
 If the policy says worn items can't be returned, the bot can say so in a friendly sentence. It should also link to the page it used. In my chatbot, each answer shows its sources underneath, so a customer can check the policy instead of trusting the bot.
 
+You can see this in a [small demo with a made-up shoe store](/demo/support-chatbot/). Ask it something the store can't answer, too.
+
 ## What RAG does not fix
 
 **Wrong content.** If your return page is out of date, the bot will repeat the old policy clearly and politely. Clean up your pages before you build anything.

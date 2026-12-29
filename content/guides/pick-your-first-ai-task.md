@@ -4,7 +4,7 @@ description: "Four questions that separate a good first task from one that will 
 date: "2026-12-28"
 updated: "2026-12-28"
 topic: "AI for business"
-featured: true
+featured: false
 draft: false
 inShort:
   - "Start with a small job that comes up often, not the biggest problem in your business."

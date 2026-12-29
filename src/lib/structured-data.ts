@@ -1,7 +1,6 @@
 import { siteConfig, siteUrl, socialLinks } from "@/site.config";
 import { authorPhoto } from "@/lib/author-photo";
 import type { Guide } from "./guides";
-import { calculatorPath } from "./chatbot-cost";
 import { shareImage } from "./metadata";
 import type { Project } from "./projects";
 
@@ -78,7 +77,7 @@ export function projectData({ name, description, slug }: Project) {
   };
 }
 
-export function calculatorData(name: string, description: string) {
+export function webAppData(name: string, description: string, path: string) {
   return {
     "@context": context,
     "@type": "WebApplication",
@@ -90,7 +89,7 @@ export function calculatorData(name: string, description: string) {
     isAccessibleForFree: true,
     inLanguage: "en",
     creator: authorReference,
-    ...(siteUrl && { url: siteUrl + calculatorPath }),
+    ...(siteUrl && { url: siteUrl + path }),
   };
 }
 

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  calculatorPath,
   describeGain,
   exampleValues,
   formatMoney,
@@ -10,6 +9,7 @@ import {
   monthlyResult,
   parseAmount,
 } from "@/lib/chatbot-cost";
+import { calculatorPath } from "@/lib/paths";
 import { useAnnouncement } from "@/lib/use-announcement";
 import { Field } from "./field";
 import Link from "./link";

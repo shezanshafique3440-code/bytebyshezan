@@ -12,7 +12,7 @@ export function ProjectRows({
 }) {
   return (
     <ul className="project-rows">
-      {projects.map(({ slug, name, description, tools, caseStudy }) => (
+      {projects.map(({ slug, name, description, tools, caseStudy, demo }) => (
         <li key={slug} className="whole-link">
           <ProjectVisual slug={slug} />
           <div>
@@ -21,6 +21,13 @@ export function ProjectRows({
             </Heading>
             <p>{description}</p>
             <p className="meta">Built with {tools}</p>
+            {demo && (
+              <p>
+                <Link className="demo-link" href={demo}>
+                  Try the chatbot demo
+                </Link>
+              </p>
+            )}
           </div>
         </li>
       ))}

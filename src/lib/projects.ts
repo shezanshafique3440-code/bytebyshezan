@@ -1,3 +1,5 @@
+import { demoPath } from "./paths";
+
 /** Leave out any section there are no facts for, and the page skips it. */
 export type CaseStudy = {
   about?: string[];
@@ -16,6 +18,8 @@ export type Project = {
   tools: string;
   /** Shown on the homepage and the Hire me page. Keep this to two. */
   selected: boolean;
+  /** Path of a live demo on this site. */
+  demo?: string;
   /** A project gets its own page once this is filled in. */
   caseStudy?: CaseStudy;
 };
@@ -28,6 +32,7 @@ export const projects: Project[] = [
     description:
       "A chatbot that answers customer questions using only the store’s own content, and says so when the answer isn’t there.",
     tools: "Postgres and pgvector",
+    demo: demoPath,
     selected: true,
     caseStudy: {
       problem: [

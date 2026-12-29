@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ChatbotCostArt } from "@/components/illustrations/chatbot-cost";
 import { FirstTaskArt } from "@/components/illustrations/first-task";
 import Link from "@/components/link";
 import { NoGuides } from "@/components/no-guides";
@@ -6,6 +7,7 @@ import { type Guide, formatDate } from "@/lib/guides";
 
 /** Drawings for guides that may lead the homepage. A guide without one still works. */
 const illustrations: Record<string, ReactNode> = {
+  "ai-chatbot-cost-small-business": <ChatbotCostArt />,
   "pick-your-first-ai-task": <FirstTaskArt />,
 };
 

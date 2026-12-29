@@ -4,7 +4,7 @@ description: "What ready-made and custom chatbots cost, where the hidden costs a
 date: "2026-12-28"
 updated: "2026-12-28"
 topic: "AI for business"
-featured: false
+featured: true
 draft: false
 inShort:
   - "A ready-made chatbot can start at roughly $33 to $49 a month. A custom one costs more at the start."
