@@ -67,7 +67,7 @@ h1, h2, h3 {
 
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; }
-ul:not(:is(.prose, .copy, .in-short) ul) { list-style: none; }
+ul:not(:is(.prose, .copy, .in-short, .gaps) ul) { list-style: none; }
 
 a {
   color: var(--link);
@@ -281,8 +281,9 @@ mark, .highlight {
 .whole-link:hover :is(h2, h3) a { text-decoration-thickness: 3px; }
 .whole-link:active .art { outline-color: var(--marker); }
 
-/* Sits above the link that covers the whole row. */
-.demo-link { position: relative; z-index: 1; font: 700 1.125rem/1.4 var(--sans); }
+.demo-links { font: 400 1.125rem/1.4 var(--sans); }
+/* These sit above the link that covers the whole row. */
+.demo-links a { position: relative; z-index: 1; font-weight: 700; }
 
 .visual { margin: 0; }
 .art { display: block; width: 100%; height: auto; font-family: var(--sans); }
@@ -586,6 +587,17 @@ main:has(> .on-yellow:last-child) + .site-footer { margin-top: 0; border-top: 0;
 .chat-answer { justify-self: start; background: var(--code); }
 .chat-answer[data-kind="problem"] { border: 2px solid var(--error); background: none; }
 .chat-answer > p + p { margin-top: 0.6rem; }
+.chat-first { margin-top: 0; }
+.demo > .fields { align-content: start; }
+.chat-heading { font: 700 1.125rem/1.35 var(--sans); }
+.chat-answer > .chat-heading + p { margin-top: 0.3rem; }
+/* Keeps the line breaks of the visitor's own lists. */
+.chat-passage { white-space: pre-line; }
+.gaps { margin-top: 2.5rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
+.gaps > * + * { margin-top: 0.9rem; }
+.gaps ul { padding-left: 1.25rem; list-style: disc; }
+.gaps li + li { margin-top: 0.35rem; }
+.gaps li { overflow-wrap: anywhere; }
 .chat-sources { font: 700 1.0625rem/1.4 var(--sans); }
 .chat-form { display: grid; gap: 1rem; justify-items: start; }
 .chat-form .field { width: 100%; }

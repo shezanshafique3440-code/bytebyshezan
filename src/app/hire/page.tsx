@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/page-intro";
 import { ProjectMessage } from "@/components/project-message";
 import { SelectedProjects } from "@/components/selected-projects";
 import { pageMetadata } from "@/lib/metadata";
-import { calculatorPath, demoPath } from "@/lib/paths";
+import { calculatorPath, demoPath, yourStorePath } from "@/lib/paths";
 import { services } from "@/lib/services";
 import { mailHref, siteConfig, whatsappHref } from "@/site.config";
 
@@ -55,7 +55,8 @@ export default function HirePage() {
           </ul>
           {id === "chatbots" && (
             <p>
-              <Link href={demoPath}>Try a working demo</Link>. Not sure it’s worth it?{" "}
+              <Link href={demoPath}>Try a demo store</Link> or{" "}
+              <Link href={yourStorePath}>test it with your own text</Link>. Not sure it’s worth it?{" "}
               <Link href={calculatorPath}>Use the chatbot cost calculator</Link>.
             </p>
           )}

@@ -1,5 +1,6 @@
 import Link from "@/components/link";
 import { ProjectVisual } from "@/components/project-visual";
+import { yourStorePath } from "@/lib/paths";
 import type { Project } from "@/lib/projects";
 
 /** Large rows with the picture on alternate sides, stacked on narrow screens. */
@@ -22,10 +23,9 @@ export function ProjectRows({
             <p>{description}</p>
             <p className="meta">Built with {tools}</p>
             {demo && (
-              <p>
-                <Link className="demo-link" href={demo}>
-                  Try the chatbot demo
-                </Link>
+              <p className="demo-links">
+                <Link href={demo}>Try a demo store</Link> or{" "}
+                <Link href={yourStorePath}>test your own text</Link>
               </p>
             )}
           </div>

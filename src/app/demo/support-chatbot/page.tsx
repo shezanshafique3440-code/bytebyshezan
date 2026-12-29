@@ -1,13 +1,13 @@
 import { Band } from "@/components/band";
 import { DemoChat } from "@/components/demo-chat";
+import { DemoHire } from "@/components/demo-hire";
 import { JsonLd } from "@/components/json-ld";
 import Link from "@/components/link";
 import { PageIntro } from "@/components/page-intro";
 import { entries, modelCallsPerDay, questionsPerHour, storeName } from "@/lib/demo/store";
 import { pageMetadata } from "@/lib/metadata";
-import { demoPath } from "@/lib/paths";
+import { demoPath, yourStorePath } from "@/lib/paths";
 import { breadcrumbData, webAppData } from "@/lib/structured-data";
-import { hireHref } from "@/site.config";
 
 const title = "Support chatbot demo";
 const description =
@@ -25,7 +25,10 @@ export default function DemoPage() {
           { name: title, path: demoPath },
         ])}
       />
-      <PageIntro title={title}>
+      <PageIntro
+        title={title}
+        actions={<Link href={yourStorePath}>Try it with your own text</Link>}
+      >
         Ask a question about {storeName}. The chatbot may use only the store’s 12 entries,
         and it says so when they don’t hold the answer.
       </PageIntro>
@@ -69,19 +72,21 @@ export default function DemoPage() {
             best entry covers.
           </li>
           <li>
-            <strong>Answer or stop.</strong> If the score is high enough, the AI model gets
-            only the matching entries and writes an answer. If not, you get a fixed reply
-            and the model isn’t called.
+            <strong>Answer or stop.</strong> If the score is high enough, you get the best
+            entry word for word. If not, you get a fixed reply. A full chatbot would pass
+            only the matching entries to an AI model, which writes the reply in its own
+            words.
           </li>
         </ol>
         <p>
-          To keep costs down, each visitor can ask {questionsPerHour} questions an hour, and
-          the model is called at most {modelCallsPerDay} times a day. Your questions aren’t
-          saved on this site. The <Link href="/privacy/#demo">Privacy Policy</Link> explains
+          Each visitor can ask {questionsPerHour} questions an hour. If an AI model is
+          connected, it’s called at most {modelCallsPerDay} times a day, and the note under
+          each answer says when it was used. Your questions aren’t saved on this site. The <Link href="/privacy/#demo">Privacy Policy</Link> explains
           who handles them.
         </p>
         <p>
-          I explain the approach in{" "}
+          <Link href={yourStorePath}>Try it with your own text</Link> to see how your own
+          pages would do. I explain the approach in{" "}
           <Link href="/guides/rag-explained-ecommerce-example/">
             RAG explained with a real ecommerce example
           </Link>
@@ -89,22 +94,7 @@ export default function DemoPage() {
         </p>
       </Band>
 
-      {hireHref && (
-        <section className="moment on-yellow" aria-labelledby="demo-hire-title">
-          <div className="wrap moment-hire">
-            <h2 id="demo-hire-title">Want this for your store?</h2>
-            <div>
-              <p>
-                I build chatbots that answer from your own policies and products, and pass
-                customers to you when they can’t.
-              </p>
-              <Link className="button" href={hireHref}>
-                Hire me
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      <DemoHire title="Want this for your store?" />
     </>
   );
 }

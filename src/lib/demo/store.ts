@@ -84,7 +84,7 @@ export const entries: Entry[] = [
   },
 ];
 
-/** Prepared answers. They work without the model, so the demo is never empty. */
+/** Replies written in advance, to show how a full chatbot would sound. */
 export const examples: { question: string; answer: string; sources: string[] }[] = [
   {
     question: "Can I return shoes I’ve worn once?",
@@ -118,9 +118,11 @@ export const questionsPerHour = 10;
 export const modelCallsPerDay = 200;
 
 export type DemoReply =
+  /** The best matching entry, word for word. Used when no AI provider is connected. */
+  | { kind: "entry"; source: string; score: number }
   /** Written by the model from the listed entries. */
   | { kind: "answer"; answer: string; sources: string[]; score: number }
   /** The fixed reply. `modelCalled` is true if the model found no answer in the entries. */
   | { kind: "not-found"; answer: string; score: number; modelCalled: boolean }
-  /** Nothing was answered: a limit was reached or the live demo isn't available. */
+  /** Nothing was answered: a limit was reached or something failed. */
   | { kind: "problem"; message: string };

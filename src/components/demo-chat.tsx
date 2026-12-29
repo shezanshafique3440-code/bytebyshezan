@@ -13,7 +13,7 @@ import { Field } from "./field";
 type Exchange = {
   id: number;
   question: string;
-  /** Prepared answers were written in advance and don't call the server. */
+  /** Example replies were written in advance and don't call the server. */
   prepared: boolean;
   /** Missing while the answer is on its way. */
   reply?: DemoReply;
@@ -22,7 +22,7 @@ type Exchange = {
 const failed: DemoReply = {
   kind: "problem",
   message:
-    "The live answer didn’t come through. Check your connection and try again. The example questions still work.",
+    "That didn’t come through. Check your connection and try again. The example questions still work.",
 };
 
 async function askServer(question: string): Promise<DemoReply> {
@@ -33,7 +33,7 @@ async function askServer(question: string): Promise<DemoReply> {
       body: JSON.stringify({ question }),
     });
     const reply: DemoReply = await response.json();
-    return ["answer", "not-found", "problem"].includes(reply.kind) ? reply : failed;
+    return ["entry", "answer", "not-found", "problem"].includes(reply.kind) ? reply : failed;
   } catch {
     return failed;
   }
@@ -49,14 +49,34 @@ function describeSteps({ prepared, reply }: Exchange): string {
   if (!reply || reply.kind === "problem") return "";
   if (prepared) {
     return reply.kind === "answer"
-      ? "Prepared example. No model was called."
-      : "Prepared example. The store’s entries don’t cover this, so the model isn’t called.";
+      ? "Example reply, written in advance to show how a full chatbot would sound."
+      : "Example reply. The store’s entries don’t cover this question.";
   }
   const score = `Match score ${Math.round(reply.score * 100)}%.`;
-  if (reply.kind === "answer") return `${score} The model answered from the matching entries.`;
+  if (reply.kind === "entry") {
+    return `${score} This demo is showing the store’s own text. A full chatbot would write the reply in its own words.`;
+  }
+  if (reply.kind === "answer") return `${score} An AI model wrote this from the matching entries.`;
   return reply.modelCalled
-    ? `${score} The model was called, but found no answer in the entries.`
-    : `${score} Too low, so the model wasn’t called.`;
+    ? `${score} An AI model checked the matching entries and found no answer.`
+    : `${score} Too low to answer from the store’s entries.`;
+}
+
+/** What to print, and which entries it came from. */
+function readReply(reply: DemoReply): { text: string; sources: string[] } {
+  switch (reply.kind) {
+    case "entry":
+      return {
+        text: entries.find(({ id }) => id === reply.source)?.text ?? "",
+        sources: [reply.source],
+      };
+    case "answer":
+      return { text: reply.answer, sources: reply.sources };
+    case "not-found":
+      return { text: reply.answer, sources: [] };
+    case "problem":
+      return { text: reply.message, sources: [] };
+  }
 }
 
 export function DemoChat() {
@@ -112,20 +132,21 @@ export function DemoChat() {
       <div className="chat-log" role="log" aria-label="Questions and answers">
         {exchanges.map((exchange) => {
           const { id, question, reply } = exchange;
+          const shown = reply && readReply(reply);
           return (
             <div key={id} className="exchange">
               <p className="chat-question">
                 <span className="visually-hidden">You asked: </span>
                 {question}
               </p>
-              {reply ? (
+              {reply && shown ? (
                 <div className="chat-answer" data-kind={reply.kind}>
-                  <p>{reply.kind === "problem" ? reply.message : reply.answer}</p>
-                  {reply.kind === "answer" && (
+                  <p>{shown.text}</p>
+                  {shown.sources.length > 0 && (
                     <p className="chat-sources">
-                      {reply.sources.length === 1 ? "Source: " : "Sources: "}
+                      {shown.sources.length === 1 ? "Source: " : "Sources: "}
                       {entries
-                        .filter((entry) => reply.sources.includes(entry.id))
+                        .filter((entry) => shown.sources.includes(entry.id))
                         .map((entry, index) => (
                           <span key={entry.id}>
                             {index > 0 && " and "}

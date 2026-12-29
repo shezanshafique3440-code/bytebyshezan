@@ -3,8 +3,12 @@ import type { DemoLimits } from "./limits.ts";
 export type Env = {
   ASSETS: Fetcher;
   DEMO_LIMITS: DurableObjectNamespace<DemoLimits>;
-  /** A Worker secret. Missing until it is added in Cloudflare. */
+  /** Worker secrets. Both are optional: without one, the demo shows the store's own text. */
   ANTHROPIC_API_KEY?: string;
-  /** Set only on the command line in local tests, to use a stand-in for the API. */
+  OPENAI_API_KEY?: string;
+  /** "anthropic" or "openai". Used only when both keys are set. */
+  AI_PROVIDER?: string;
+  /** Set only on the command line in local tests, to use a stand-in for each API. */
   ANTHROPIC_BASE_URL?: string;
+  OPENAI_BASE_URL?: string;
 };

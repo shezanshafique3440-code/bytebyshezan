@@ -77,7 +77,8 @@ Push, then open an old guide link and check that it lands on the same guide at t
 | Page | File |
 | --- | --- |
 | Chatbot cost calculator | `src/app/tools/chatbot-cost-calculator/page.tsx` |
-| Chatbot demo | `src/app/demo/support-chatbot/page.tsx` |
+| Shoe store demo | `src/app/demo/support-chatbot/page.tsx` |
+| Try it with your own text | `src/app/demo/your-store/page.tsx` |
 | Projects and case studies | `src/lib/projects.ts` |
 | About | `src/app/about/page.tsx` |
 | Hire me | `src/app/hire/page.tsx` |
@@ -104,21 +105,28 @@ The message builder on the Hire me page offers the services in `src/lib/services
 
 Neither of these stores or sends anything, and the Privacy Policy says so. Update that page before changing this.
 
-### Chatbot demo
+### Shoe store demo
 
 The demo answers questions about a made-up shoe store. Each question goes through three steps on the server:
 
 1. **Search** the 12 entries in `src/lib/demo/store.ts` (`src/lib/demo/search.ts`).
-2. **Check the score** against `minScore`.
-3. **Answer or stop.** Above the score, Claude Haiku 5.5 gets only the matching entries (`worker/ask-model.ts`). Below it, the visitor gets the fixed reply and the model isn't called.
+2. **Check the score** against `minScore`. Below it, the visitor gets the fixed reply.
+3. **Answer.** With no AI provider, the visitor gets the best entry word for word, labelled as the store's own text. With one, the model gets only the matching entries and writes the answer.
 
-The API key is read only from a Worker secret:
+An AI provider is optional:
+
+| Secret | Model | Price per million tokens, December 2026 |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | `claude-haiku-5-5` | [$0.10 in, $0.50 out](https://platform.claude.com/docs/en/about-claude/pricing) |
+| `OPENAI_API_KEY` | `gpt-6-luna` | [$0.10 in, $0.50 out](https://developers.openai.com/api/docs/pricing) |
+
+To add one:
 
 1. In the Cloudflare dashboard, open **Workers & Pages**, select **bytebyshezan**, then **Settings**.
 2. Under **Variables and Secrets**, select **Add**.
-3. Choose the type **Secret**, name it `ANTHROPIC_API_KEY`, paste the key as its value and select **Deploy**.
+3. Choose the type **Secret**, enter one of the names above, paste the key as its value and select **Deploy**.
 
-Don't put it under **Settings > Build**, which the running site can't read. Don't add it to `wrangler.jsonc` or any file in this repository. Without the key, typed questions get a message and the example answers still work.
+If both are set, `AI_PROVIDER` in `wrangler.jsonc` chooses: `"anthropic"` or `"openai"`. Don't put a key under **Settings > Build**, which the running site can't read, or in any file in this repository. Both providers share the same instructions and reply checks (`worker/ask-model.ts`), limits and failure messages.
 
 | Limit | Where it is set |
 | --- | --- |
@@ -127,9 +135,17 @@ Don't put it under **Settings > Build**, which the running site can't read. Don'
 
 `worker/limits.ts` counts them in a Durable Object, because Cloudflare's own rate limiter only covers windows of up to a minute. Questions and answers are never saved or logged. Update the Privacy Policy before changing that.
 
-To try the whole demo on your computer, put `ANTHROPIC_API_KEY=your-key` in a file named `.dev.vars`, which Git ignores, and run `npm run preview`. The API route doesn't exist in `npm run dev`.
+To try the demo on your computer, run `npm run preview`. To include a model, first put `ANTHROPIC_API_KEY=your-key` or `OPENAI_API_KEY=your-key` in a file named `.dev.vars`, which Git ignores. The API route doesn't exist in `npm run dev`.
 
-`src/lib/demo/test-questions.ts` holds 25 test questions. `npm test` checks the search and score steps. `npm run demo:check` sends them through the whole demo, which spends a few model calls. To check a live site, run `npm run demo:check -- https://your-site`. It stops after 10 questions because of the hourly limit, so add the next question number to carry on: `npm run demo:check -- https://your-site 11`.
+`src/lib/demo/test-questions.ts` holds 25 test questions. `npm test` checks the search and score steps. `npm run demo:check` sends them through the whole demo, which spends a few model calls if a provider is set up. To check a live site, run `npm run demo:check -- https://your-site`. It stops after 10 questions because of the hourly limit, so add the next question number to carry on: `npm run demo:check -- https://your-site 11`.
+
+### Try it with your own text
+
+`/demo/your-store/` splits pasted text into passages (`src/lib/your-text/split.ts`) and searches them in the browser. It has no network or storage calls, and the page and the Privacy Policy both say so.
+
+It shares its search engine, `src/lib/search/`, with the shoe store demo, but none of the store's words. `src/lib/your-text/related.ts` lists everyday words that mean the same thing. Keep it general: a word that suits only one trade doesn't belong there.
+
+`src/lib/your-text/test-texts.ts` has 5 invented texts with 6 questions each. Questions marked `missed` are known misses, because the search matches words and not meaning. If you improve it, those tests fail so that you can remove the mark.
 
 ### Projects
 

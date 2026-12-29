@@ -1,6 +1,5 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { type Entry, storeName } from "../src/lib/demo/store.ts";
-import type { Env } from "./env.ts";
+import type { ModelRequest } from "./providers.ts";
 
 const maxOutputTokens = 300;
 
@@ -18,52 +17,30 @@ export type ModelResult = { found: false } | { found: true; answer: string; sour
 
 /** Asks the model once. Throws if the call fails or the reply can't be used. */
 export async function askModel(
-  env: Env,
-  apiKey: string,
+  ask: (request: ModelRequest) => Promise<string | null>,
   question: string,
   entries: Entry[],
 ): Promise<ModelResult> {
-  // No retries: every attempt has to be counted against the daily limit first.
-  const client = new Anthropic({
-    apiKey,
-    baseURL: env.ANTHROPIC_BASE_URL,
-    maxRetries: 0,
-    timeout: 15_000,
-  });
   const ids = entries.map(({ id }) => id);
-
-  const response = await client.messages.create({
-    model: "claude-haiku-5-5",
-    max_tokens: maxOutputTokens,
-    // Thinking counts towards max_tokens and would leave no room for the answer.
-    thinking: { type: "disabled" },
-    output_config: {
-      effort: "low",
-      format: {
-        type: "json_schema",
-        schema: {
-          type: "object",
-          properties: {
-            found: { type: "boolean" },
-            answer: { type: "string" },
-            entry_ids: { type: "array", items: { type: "string", enum: ids } },
-          },
-          required: ["found", "answer", "entry_ids"],
-          additionalProperties: false,
-        },
-      },
-    },
-    system: `${instructions}\n\nStore entries:\n${JSON.stringify(
+  const text = await ask({
+    instructions: `${instructions}\n\nStore entries:\n${JSON.stringify(
       entries.map(({ id, title, text }) => ({ id, title, text })),
     )}`,
-    messages: [{ role: "user", content: JSON.stringify({ customer_message: question }) }],
+    message: JSON.stringify({ customer_message: question }),
+    schema: {
+      type: "object",
+      properties: {
+        found: { type: "boolean" },
+        answer: { type: "string" },
+        entry_ids: { type: "array", items: { type: "string", enum: ids } },
+      },
+      required: ["found", "answer", "entry_ids"],
+      additionalProperties: false,
+    },
+    maxOutputTokens,
   });
+  if (text === null) return { found: false };
 
-  if (response.stop_reason === "refusal") return { found: false };
-  if (response.stop_reason !== "end_turn") {
-    throw new Error(`unusable reply: ${response.stop_reason}`);
-  }
-  const text = response.content.map((block) => (block.type === "text" ? block.text : "")).join("");
   const reply = JSON.parse(text) as { found?: unknown; answer?: unknown; entry_ids?: unknown };
   const answer = typeof reply.answer === "string" ? reply.answer.trim() : "";
   const listed: unknown[] = Array.isArray(reply.entry_ids) ? reply.entry_ids : [];

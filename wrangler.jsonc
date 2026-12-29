@@ -15,6 +15,8 @@
     "bindings": [{ "name": "DEMO_LIMITS", "class_name": "DemoLimits" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DemoLimits"] }],
+  // "anthropic" or "openai". Used only when both API keys are set as secrets.
+  "vars": { "AI_PROVIDER": "anthropic" },
   // Off, so Cloudflare keeps no log of requests to the demo.
   "observability": { "enabled": false }
 }

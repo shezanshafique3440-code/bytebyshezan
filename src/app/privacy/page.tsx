@@ -2,7 +2,7 @@ import Link from "@/components/link";
 import { Band } from "@/components/band";
 import { PageIntro } from "@/components/page-intro";
 import { questionsPerHour } from "@/lib/demo/store";
-import { calculatorPath, demoPath } from "@/lib/paths";
+import { calculatorPath, demoPath, yourStorePath } from "@/lib/paths";
 import { formatDate } from "@/lib/guides";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig, whatsappHref } from "@/site.config";
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
     <>
       <PageIntro title="Privacy Policy">
         This site has no accounts, analytics, ads or newsletter, and it doesn’t set
-        cookies. Only the chatbot demo sends what you type to a server.
+        cookies. Only the shoe store demo sends what you type to a server.
       </PageIntro>
 
       {/*
@@ -82,18 +82,24 @@ export default function PrivacyPage() {
         UPDATE: change this if the demo starts saving questions, changes its AI provider
         or turns on Cloudflare logging (see "observability" in wrangler.jsonc).
       */}
-      <Band id="demo" title="Chatbot demo">
+      <Band id="demo" title="Shoe store chatbot demo">
         <p>
           When you type a question in the <Link href={demoPath}>chatbot demo</Link>, it’s
-          sent to a small program that runs on Cloudflare. If the store’s entries match,
-          the question and those entries are passed to Anthropic, whose AI model writes the
-          answer. The example questions aren’t sent anywhere.
+          sent to a small program that runs on Cloudflare, which looks for a matching store
+          entry. The example questions aren’t sent anywhere.
         </p>
         <p>
-          I don’t save or log questions or answers. Cloudflare and Anthropic process them
-          for me and may keep them for a time under their own policies. You can read{" "}
-          <a href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a>.
-          Please don’t enter personal information.
+          The demo can work with or without an AI provider, and the note under each answer
+          says whether an AI model wrote it. Without one, your question goes no further than
+          Cloudflare. With one, a question that matches the store’s entries is passed to
+          Anthropic or OpenAI to write the answer.
+        </p>
+        <p>
+          I don’t save or log questions or answers. Cloudflare, and the AI provider if one
+          is used, process them for me and may keep them for a time under their own
+          policies: <a href="https://www.anthropic.com/legal/privacy">Anthropic’s</a> and{" "}
+          <a href="https://openai.com/policies/privacy-policy/">OpenAI’s</a>. Please don’t
+          enter personal information.
         </p>
         <p>
           To limit each visitor to {questionsPerHour} questions an hour, the program keeps
@@ -103,8 +109,13 @@ export default function PrivacyPage() {
         </p>
       </Band>
 
-      {/* UPDATE: change this if either tool starts saving or sending what people type. */}
-      <Band id="tools" title="Calculator and message builder">
+      {/* UPDATE: change this if any of these starts saving or sending what people type. */}
+      <Band id="tools" title="Tools that stay in your browser">
+        <p>
+          On <Link href={yourStorePath}>Try it with your own text</Link>, the text you paste,
+          your questions and the list of gaps never leave your browser tab. There’s no AI
+          provider on that page.
+        </p>
         <p>
           What you type in the{" "}
           <Link href={calculatorPath}>chatbot cost calculator</Link> and the message

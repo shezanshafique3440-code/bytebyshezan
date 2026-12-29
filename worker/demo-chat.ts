@@ -7,6 +7,7 @@ import {
 } from "../src/lib/demo/store.ts";
 import { askModel } from "./ask-model.ts";
 import type { Env } from "./env.ts";
+import { chooseProvider } from "./providers.ts";
 
 const maxBodyBytes = 4000;
 const examplesWork = "The example questions still work.";
@@ -38,8 +39,9 @@ async function readQuestion(request: Request): Promise<string | null> {
 }
 
 /**
- * Search the entries, check the score, then either call the model or send the fixed
- * reply. Questions and answers are never logged or stored.
+ * Search the entries, check the score, then answer or send the fixed reply. The answer
+ * comes from the model, or is the best entry word for word if no provider is set up.
+ * Questions and answers are never logged or stored.
  */
 export async function handleDemoChat(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") {
@@ -70,19 +72,17 @@ export async function handleDemoChat(request: Request, env: Env): Promise<Respon
       return reply(200, { kind: "not-found", answer: fixedReply, score, modelCalled: false });
     }
 
-    if (!env.ANTHROPIC_API_KEY) {
-      return problem(503, `Live answers aren’t switched on right now. ${examplesWork}`);
-    }
+    const ask = chooseProvider(env);
+    if (!ask) return reply(200, { kind: "entry", source: matches[0].entry.id, score });
     if (!(await limits.takeModelCall())) {
       return problem(
         429,
-        `The demo has reached its daily limit for live answers. It resets at midnight UTC. ${examplesWork}`,
+        `The demo has reached its daily limit for AI answers. It resets at midnight UTC. ${examplesWork}`,
       );
     }
 
     const result = await askModel(
-      env,
-      env.ANTHROPIC_API_KEY,
+      ask,
       question,
       matches.map(({ entry }) => entry),
     );
@@ -93,6 +93,6 @@ export async function handleDemoChat(request: Request, env: Env): Promise<Respon
     // Only the kind of failure: an error's message could repeat what a visitor typed.
     const { name, status } = error as { name?: string; status?: number };
     console.error("demo chat failed", name ?? "unknown", status ?? "");
-    return problem(502, `The live answer didn’t come through. Please try again. ${examplesWork}`);
+    return problem(502, `That didn’t come through. Please try again. ${examplesWork}`);
   }
 }

@@ -1,4 +1,4 @@
-import { calculatorPath, demoPath } from "./lib/paths";
+import { calculatorPath, demoPath, yourStorePath } from "./lib/paths";
 import { topics } from "./lib/topics";
 
 /**
@@ -75,6 +75,7 @@ export const siteConfig = {
     { label: "Projects", href: "/projects/" },
     { label: "Chatbot cost calculator", href: calculatorPath },
     { label: "Chatbot demo", href: demoPath },
+    { label: "Try your own text", href: yourStorePath },
     { label: "About", href: "/about/" },
     { label: "Contact", href: "/contact/" },
     { label: "Privacy Policy", href: "/privacy/" },
