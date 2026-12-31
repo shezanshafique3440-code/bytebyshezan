@@ -2,7 +2,7 @@
 title: "Keep your AI API key out of the browser"
 description: "Why a key in front-end code is a public key, and how to move the call to your server in Next.js."
 date: "2026-12-28"
-updated: "2026-12-29"
+updated: "2026-12-31"
 topic: "Build guides"
 featured: false
 draft: false

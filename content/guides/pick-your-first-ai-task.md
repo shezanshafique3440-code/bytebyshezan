@@ -2,7 +2,7 @@
 title: "Pick the first job to hand to AI"
 description: "Four questions that separate a good first task from one that will cost you more time than it saves."
 date: "2026-12-28"
-updated: "2026-12-29"
+updated: "2026-12-31"
 topic: "AI for business"
 featured: false
 draft: false

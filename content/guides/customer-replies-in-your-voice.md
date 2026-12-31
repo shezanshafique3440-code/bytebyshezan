@@ -2,7 +2,7 @@
 title: "Draft customer replies with AI that still sound like you"
 description: "Build one reusable prompt from emails you have already sent, then keep a person in charge of the send button."
 date: "2026-12-28"
-updated: "2026-12-29"
+updated: "2026-12-31"
 topic: "AI for business"
 featured: false
 draft: false
